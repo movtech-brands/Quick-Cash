@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#C65D21">
-
 <title>Apply for a Loan | Quick Cash</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,464 +13,92 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-    --primary:#C65D21;
-    --deep:#8F3D16;
-    --light:#FFF3EB;
-    --dark:#292522;
-    --muted:#77716C;
-    --border:#E9E1DB;
-    --background:#FAF8F6;
-    --white:#fff;
-    --green:#168451;
-    --red:#C0392B;
+:root{
+--primary:#C65D21;--deep:#8F3D16;--light:#FFF3EB;
+--dark:#292522;--muted:#77716C;--border:#E9E1DB;
+--background:#FAF8F6;--white:#fff;--green:#168451;
 }
-
-* {box-sizing:border-box;margin:0;padding:0}
-
-body {
-    font-family:'DM Sans',sans-serif;
-    background:var(--background);
-    color:var(--dark);
-    font-size:14px;
-}
-
-button,input,select,textarea {font:inherit}
-a {text-decoration:none;color:inherit}
-
-.topbar {
-    background:linear-gradient(110deg,var(--primary),var(--deep));
-    color:white;
-    padding:17px 5%;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-}
-
-.brand {
-    display:flex;
-    align-items:center;
-    gap:11px;
-    font-family:Manrope,sans-serif;
-    font-weight:800;
-    font-size:19px;
-}
-
-.brand-icon {
-    background:rgba(255,255,255,.18);
-    width:37px;height:37px;
-    display:grid;place-items:center;
-    border-radius:9px;
-}
-
-.topbar a {
-    font-size:12px;
-    font-weight:700;
-    display:flex;
-    gap:8px;
-    align-items:center;
-}
-
-.page {
-    width:min(900px,92%);
-    margin:38px auto 65px;
-}
-
-.intro {
-    margin-bottom:25px;
-}
-
-.intro .tag {
-    color:var(--primary);
-    font-weight:800;
-    font-size:10px;
-    letter-spacing:2px;
-    margin-bottom:9px;
-}
-
-.intro h1 {
-    font-family:Manrope,sans-serif;
-    font-size:clamp(25px,5vw,34px);
-    margin-bottom:9px;
-}
-
-.intro p {
-    color:var(--muted);
-    line-height:1.8;
-    font-size:13px;
-}
-
-.progress-card {
-    background:white;
-    border:1px solid var(--border);
-    padding:20px;
-    border-radius:12px;
-    margin-bottom:20px;
-}
-
-.progress-label {
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-    font-size:11px;
-    font-weight:700;
-    margin-bottom:12px;
-}
-
-.progress-track {
-    height:6px;
-    border-radius:20px;
-    background:#EEEAE7;
-    overflow:hidden;
-}
-
-.progress-fill {
-    height:100%;
-    width:20%;
-    background:var(--primary);
-    border-radius:20px;
-    transition:.3s;
-}
-
-.steps {
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    gap:8px;
-    margin-top:17px;
-}
-
-.step {
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:7px;
-    color:#999;
-    font-size:10px;
-    text-align:center;
-}
-
-.step-circle {
-    width:29px;height:29px;
-    display:grid;place-items:center;
-    border-radius:50%;
-    background:#F0EFED;
-    font-weight:800;
-}
-
-.step.active {color:var(--primary);font-weight:800}
-.step.active .step-circle {background:var(--primary);color:white}
-.step.done .step-circle {background:#E1F4E9;color:var(--green)}
-
-.form-card {
-    background:white;
-    border:1px solid var(--border);
-    border-radius:13px;
-    padding:30px;
-    box-shadow:0 7px 25px rgba(50,30,15,.035);
-}
-
-.form-section {display:none}
-.form-section.active {display:block;animation:appear .25s ease}
-
-@keyframes appear {
-    from {opacity:0;transform:translateY(5px)}
-    to {opacity:1;transform:translateY(0)}
-}
-
-.section-title {
-    display:flex;
-    align-items:center;
-    gap:13px;
-    margin-bottom:25px;
-}
-
-.section-icon {
-    width:43px;height:43px;
-    background:var(--light);
-    color:var(--primary);
-    display:grid;place-items:center;
-    border-radius:10px;
-    font-size:17px;
-}
-
-.section-title h2 {
-    font-family:Manrope,sans-serif;
-    font-size:18px;
-}
-
-.section-title p {
-    color:var(--muted);
-    font-size:11px;
-    margin-top:4px;
-}
-
-.grid {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:19px;
-}
-
-.field {margin-bottom:19px}
-.field.full {grid-column:1/-1}
-
-.field label {
-    display:block;
-    font-size:12px;
-    font-weight:700;
-    margin-bottom:8px;
-}
-
-.field label span {
-    color:var(--red);
-}
-
-.field input,
-.field select,
-.field textarea {
-    width:100%;
-    border:1px solid var(--border);
-    border-radius:7px;
-    padding:12px 13px;
-    background:white;
-    outline:none;
-    color:var(--dark);
-    font-size:12px;
-    transition:.2s;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-    border-color:var(--primary);
-    box-shadow:0 0 0 3px rgba(198,93,33,.09);
-}
-
-.field input::placeholder,
-.field textarea::placeholder {color:#B3AAA3}
-
-.field small {
-    display:block;
-    font-size:10px;
-    color:var(--muted);
-    margin-top:7px;
-}
-
-.notice {
-    padding:13px;
-    background:#FFF7F1;
-    border:1px solid #F3D7C5;
-    border-radius:8px;
-    font-size:11px;
-    line-height:1.7;
-    color:#754020;
-    margin:5px 0 20px;
-}
-
-.calculator {
-    background:#FFF8F3;
-    border:1px solid #F2DDCE;
-    border-radius:11px;
-    padding:20px;
-    margin-top:5px;
-}
-
-.calculator h3 {
-    font-family:Manrope,sans-serif;
-    font-size:14px;
-    margin-bottom:17px;
-}
-
-.calc-line {
-    display:flex;
-    justify-content:space-between;
-    gap:15px;
-    padding:11px 0;
-    border-bottom:1px solid #F0E2D9;
-    font-size:12px;
-}
-
-.calc-line strong {text-align:right}
-
-.calc-total {
-    background:var(--primary);
-    color:white;
-    border-radius:8px;
-    padding:16px;
-    margin-top:15px;
-}
-
-.calc-total small {
-    font-size:10px;
-    opacity:.85;
-}
-
-.calc-total strong {
-    display:block;
-    font-family:Manrope,sans-serif;
-    font-size:25px;
-    margin-top:5px;
-}
-
-.collateral-upload {
-    border:2px dashed #E7C8B6;
-    background:#FFFAF6;
-    border-radius:10px;
-    padding:25px;
-    text-align:center;
-    cursor:pointer;
-    display:block;
-}
-
-.collateral-upload i {
-    color:var(--primary);
-    font-size:28px;
-    margin-bottom:10px;
-}
-
-.collateral-upload strong {
-    display:block;
-    font-size:12px;
-}
-
-.collateral-upload small {
-    color:var(--muted);
-    font-size:10px;
-    display:block;
-    margin-top:7px;
-}
-
-.preview-image {
-    width:100%;
-    max-height:230px;
-    object-fit:contain;
-    border-radius:8px;
-    margin-top:15px;
-    display:none;
-}
-
-.signature-box {
-    border:1px solid var(--border);
-    border-radius:9px;
-    overflow:hidden;
-    background:white;
-}
-
-.signature-heading {
-    padding:12px 14px;
-    background:#FAF8F6;
-    border-bottom:1px solid var(--border);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    font-size:11px;
-    font-weight:700;
-}
-
-.signature-heading button {
-    border:0;
-    background:none;
-    color:var(--primary);
-    font-weight:700;
-    cursor:pointer;
-    font-size:11px;
-}
-
-#signatureCanvas {
-    display:block;
-    width:100%;
-    height:180px;
-    touch-action:none;
-    cursor:crosshair;
-}
-
-.signature-hint {
-    color:var(--muted);
-    font-size:10px;
-    text-align:center;
-    padding:9px;
-}
-
-.check-row {
-    display:flex;
-    align-items:flex-start;
-    gap:10px;
-    margin:17px 0;
-    font-size:11px;
-    color:#615B56;
-    line-height:1.7;
-}
-
-.check-row input {
-    accent-color:var(--primary);
-    margin-top:3px;
-    flex-shrink:0;
-}
-
-.form-navigation {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-    margin-top:30px;
-    padding-top:22px;
-    border-top:1px solid var(--border);
-}
-
-.nav-btn {
-    border:0;
-    border-radius:7px;
-    padding:13px 21px;
-    font-weight:700;
-    font-size:12px;
-    cursor:pointer;
-    display:flex;
-    gap:9px;
-    align-items:center;
-}
-
-.btn-next,.btn-submit {
-    background:var(--primary);
-    color:white;
-}
-
-.btn-next:hover,.btn-submit:hover {background:var(--deep)}
-.btn-back {background:#F1EEEB;color:#514A45}
-
-.nav-btn:disabled {opacity:.6;cursor:not-allowed}
-
-.message {
-    display:none;
-    padding:13px;
-    border-radius:8px;
-    margin-top:17px;
-    font-size:12px;
-    line-height:1.6;
-}
-
-.message.error {display:block;background:#FFF0EF;color:#A62F25}
-.message.success {display:block;background:#EAF8F0;color:#176B40}
-
-.footer {
-    background:#302018;
-    color:#D7C8BE;
-    text-align:center;
-    padding:25px 15px;
-    font-size:11px;
-    line-height:1.8;
-}
-
-.footer strong {color:white}
-
-@media(max-width:600px) {
-    .page {margin-top:25px}
-    .form-card {padding:21px 16px}
-    .grid {grid-template-columns:1fr;gap:0}
-    .field.full {grid-column:auto}
-    .steps {gap:3px}
-    .step {font-size:9px}
-    .section-title h2 {font-size:16px}
-    .nav-btn {padding:12px 14px}
-    .brand {font-size:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--background);color:var(--dark);font-size:14px}
+button,input,select,textarea{font:inherit}
+.topbar{background:linear-gradient(110deg,var(--primary),var(--deep));color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;font-size:19px}
+.brand-icon{background:rgba(255,255,255,.18);width:37px;height:37px;display:grid;place-items:center;border-radius:9px}
+.topbar a{color:white;text-decoration:none;font-size:12px;font-weight:700}
+.page{width:min(900px,92%);margin:35px auto 60px}
+.intro{margin-bottom:25px}
+.tag{color:var(--primary);font-weight:800;font-size:10px;letter-spacing:2px;margin-bottom:9px}
+.intro h1{font-family:Manrope,sans-serif;font-size:clamp(25px,5vw,34px);margin-bottom:9px}
+.intro p{color:var(--muted);line-height:1.8;font-size:13px}
+.progress-card,.form-card{background:white;border:1px solid var(--border);border-radius:12px}
+.progress-card{padding:20px;margin-bottom:20px}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:12px}
+.progress-track{height:6px;border-radius:20px;background:#EEEAE7;overflow:hidden}
+.progress-fill{height:100%;width:20%;background:var(--primary);transition:.3s}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:17px}
+.step{display:flex;flex-direction:column;align-items:center;gap:7px;color:#999;font-size:10px;text-align:center}
+.step-circle{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#F0EFED;font-weight:800}
+.step.active{color:var(--primary);font-weight:800}
+.step.active .step-circle{background:var(--primary);color:white}
+.step.done .step-circle{background:#E1F4E9;color:var(--green)}
+.form-card{padding:30px;box-shadow:0 7px 25px rgba(50,30,15,.035)}
+.form-section{display:none}
+.form-section.active{display:block;animation:appear .25s ease}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.section-title{display:flex;align-items:center;gap:13px;margin-bottom:25px}
+.section-icon{width:43px;height:43px;background:var(--light);color:var(--primary);display:grid;place-items:center;border-radius:10px;font-size:17px}
+.section-title h2{font-family:Manrope,sans-serif;font-size:18px}
+.section-title p{color:var(--muted);font-size:11px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 19px}
+.field{margin-bottom:19px}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}
+.field label span{color:#C0392B}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--border);border-radius:7px;padding:12px 13px;background:white;outline:none;color:var(--dark);font-size:12px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(198,93,33,.09)}
+.field input::placeholder,.field textarea::placeholder{color:#B3AAA3}
+.field small{display:block;font-size:10px;color:var(--muted);margin-top:7px}
+.notice{padding:13px;background:#FFF7F1;border:1px solid #F3D7C5;border-radius:8px;font-size:11px;line-height:1.7;color:#754020;margin:5px 0 20px}
+.calculator{background:#FFF8F3;border:1px solid #F2DDCE;border-radius:11px;padding:20px;margin-top:5px}
+.calculator h3{font-family:Manrope,sans-serif;font-size:14px;margin-bottom:17px}
+.calc-line{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid #F0E2D9;font-size:12px}
+.calc-line strong{text-align:right}
+.calc-total{background:var(--primary);color:white;border-radius:8px;padding:16px;margin-top:15px}
+.calc-total small{font-size:10px;opacity:.85}
+.calc-total strong{display:block;font-family:Manrope,sans-serif;font-size:25px;margin-top:5px}
+.upload{border:2px dashed #E7C8B6;background:#FFFAF6;border-radius:10px;padding:25px;text-align:center;cursor:pointer;display:block}
+.upload i{color:var(--primary);font-size:28px;margin-bottom:10px}
+.upload strong{display:block;font-size:12px}
+.upload small{color:var(--muted);font-size:10px;display:block;margin-top:7px}
+.preview{width:100%;max-height:230px;object-fit:contain;border-radius:8px;margin-top:15px;display:none}
+.signature-box{border:1px solid var(--border);border-radius:9px;overflow:hidden;background:white}
+.signature-heading{padding:12px 14px;background:#FAF8F6;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;font-size:11px;font-weight:700}
+.signature-heading button{border:0;background:none;color:var(--primary);font-weight:700;cursor:pointer}
+#signatureCanvas{display:block;width:100%;height:180px;touch-action:none;cursor:crosshair}
+.signature-hint{color:var(--muted);font-size:10px;text-align:center;padding:9px}
+.check-row{display:flex;align-items:flex-start;gap:10px;margin:17px 0;font-size:11px;color:#615B56;line-height:1.7}
+.check-row input{accent-color:var(--primary);margin-top:3px;flex-shrink:0}
+.form-navigation{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--border)}
+.nav-btn{border:0;border-radius:7px;padding:13px 21px;font-weight:700;font-size:12px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.btn-next,.btn-submit{background:var(--primary);color:white}
+.btn-next:hover,.btn-submit:hover{background:var(--deep)}
+.btn-back{background:#F1EEEB;color:#514A45}
+.nav-btn:disabled{opacity:.6;cursor:not-allowed}
+.message{display:none;padding:13px;border-radius:8px;margin-top:17px;font-size:12px;line-height:1.6}
+.message.error{display:block;background:#FFF0EF;color:#A62F25}
+.message.success{display:block;background:#EAF8F0;color:#176B40}
+.footer{background:#302018;color:#D7C8BE;text-align:center;padding:25px 15px;font-size:11px;line-height:1.8}
+.footer strong{color:white}
+@media(max-width:600px){
+.page{margin-top:25px}
+.form-card{padding:21px 16px}
+.grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.steps{gap:3px}
+.step{font-size:9px}
+.section-title h2{font-size:16px}
+.nav-btn{padding:12px 14px}
+.brand{font-size:16px}
 }
 </style>
 </head>
@@ -479,610 +106,352 @@ a {text-decoration:none;color:inherit}
 <body>
 
 <header class="topbar">
-
-    <a href="index.html" class="brand">
-        <span class="brand-icon"><i class="fas fa-wallet"></i></span>
-        QUICK CASH
-    </a>
-
-    <a href="index.html">
-        <i class="fas fa-arrow-left"></i>
-        Back to website
-    </a>
-
+<a href="index.html" class="brand" style="text-decoration:none;color:white">
+<span class="brand-icon"><i class="fas fa-wallet"></i></span>
+QUICK CASH
+</a>
+<a href="index.html"><i class="fas fa-arrow-left"></i> Back to website</a>
 </header>
-
 
 <main class="page">
 
-    <div class="intro">
-        <div class="tag">QUICK CASH CUSTOMER PORTAL</div>
-        <h1>Loan Application</h1>
-        <p>
-            Complete the following information to apply for a loan.
-            Please provide accurate information and review your
-            repayment details before submitting.
-        </p>
-    </div>
-
-
-    <div class="progress-card">
-
-        <div class="progress-label">
-            <span id="progressText">Step 1 of 5</span>
-            <span id="progressPercent">20% completed</span>
-        </div>
-
-        <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
-
-        <div class="steps">
-
-            <div class="step active">
-                <span class="step-circle">1</span>
-                <span>Personal</span>
-            </div>
-
-            <div class="step">
-                <span class="step-circle">2</span>
-                <span>Loan</span>
-            </div>
-
-            <div class="step">
-                <span class="step-circle">3</span>
-                <span>Account</span>
-            </div>
-
-            <div class="step">
-                <span class="step-circle">4</span>
-                <span>Collateral</span>
-            </div>
-
-            <div class="step">
-                <span class="step-circle">5</span>
-                <span>Signature</span>
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <form id="applicationForm" class="form-card" novalidate>
-
-        <!-- STEP 1: PERSONAL INFORMATION -->
-
-        <section class="form-section active" data-step="0">
-
-            <div class="section-title">
-
-                <div class="section-icon">
-                    <i class="fas fa-user"></i>
-                </div>
-
-                <div>
-                    <h2>Personal Information</h2>
-                    <p>Tell us about yourself.</p>
-                </div>
-
-            </div>
-
-            <div class="grid">
-
-                <div class="field full">
-                    <label>Full name <span>*</span></label>
-                    <input id="fullName" required
-                           autocomplete="name"
-                           placeholder="Enter your full legal name">
-                </div>
-
-                <div class="field">
-                    <label>Date of birth <span>*</span></label>
-                    <input id="dob" type="date" required>
-                </div>
-
-                <div class="field">
-                    <label>National ID number <span>*</span></label>
-                    <input id="nationalId" required
-                           placeholder="Enter National ID number">
-                </div>
-
-                <div class="field">
-                    <label>Phone number <span>*</span></label>
-                    <input id="phone" type="tel" required
-                           autocomplete="tel"
-                           placeholder="+265...">
-                </div>
-
-                <div class="field">
-                    <label>Email address <span>*</span></label>
-                    <input id="email" type="email" required
-                           autocomplete="email"
-                           placeholder="example@email.com">
-                </div>
-
-                <div class="field full">
-                    <label>Residential address <span>*</span></label>
-                    <input id="address" required
-                           placeholder="Village, township or street">
-                </div>
-
-                <div class="field">
-                    <label>District <span>*</span></label>
-                    <select id="district" required>
-                        <option value="">Select district</option>
-                        <option>Balaka</option>
-                        <option>Blantyre</option>
-                        <option>Chikwawa</option>
-                        <option>Chiradzulu</option>
-                        <option>Chitipa</option>
-                        <option>Dedza</option>
-                        <option>Dowa</option>
-                        <option>Karonga</option>
-                        <option>Kasungu</option>
-                        <option>Likoma</option>
-                        <option>Lilongwe</option>
-                        <option>Machinga</option>
-                        <option>Mangochi</option>
-                        <option>Mchinji</option>
-                        <option>Mulanje</option>
-                        <option>Mwanza</option>
-                        <option>Mzimba</option>
-                        <option>Ntcheu</option>
-                        <option>Ntchisi</option>
-                        <option>Nsanje</option>
-                        <option>Nkhata Bay</option>
-                        <option>Nkhotakota</option>
-                        <option>Phalombe</option>
-                        <option>Rumphi</option>
-                        <option>Salima</option>
-                        <option>Thyolo</option>
-                        <option>Zomba</option>
-                    </select>
-                </div>
-
-                <div class="field">
-                    <label>Occupation <span>*</span></label>
-                    <input id="occupation" required
-                           placeholder="e.g. Businessperson">
-                </div>
-
-                <div class="field full">
-                    <label>Employer / Business name</label>
-                    <input id="employer"
-                           placeholder="Optional">
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- STEP 2: LOAN DETAILS -->
-
-        <section class="form-section" data-step="1">
-
-            <div class="section-title">
-
-                <div class="section-icon">
-                    <i class="fas fa-money-bill-transfer"></i>
-                </div>
-
-                <div>
-                    <h2>Loan Information</h2>
-                    <p>Choose your loan amount and repayment period.</p>
-                </div>
-
-            </div>
-
-            <div class="notice">
-                The calculator uses the advertised flat interest rates.
-                Your final approved loan terms will be provided in
-                the formal loan offer.
-            </div>
-
-            <div class="grid">
-
-                <div class="field">
-                    <label>Amount to borrow (MWK) <span>*</span></label>
-                    <input id="amount" type="number" min="1"
-                           step="1" required placeholder="e.g. 100000">
-                </div>
-
-                <div class="field">
-                    <label>Repayment period <span>*</span></label>
-                    <select id="period" required>
-                        <option value="">Select period</option>
-                        <option value="7">1 Week (15%)</option>
-                        <option value="14">2 Weeks (25%)</option>
-                        <option value="21">3 Weeks (35%)</option>
-                        <option value="28">4 Weeks (47%)</option>
-                    </select>
-                </div>
-
-                <div class="field full">
-                    <label>Proposed loan start date <span>*</span></label>
-                    <input id="startDate" type="date" required>
-                    <small>The estimated repayment date will be based on this date. Actual dates are confirmed at disbursement.</small>
-                </div>
-
-            </div>
-
-            <div class="calculator">
-
-                <h3>
-                    <i class="fas fa-calculator" style="color:#C65D21"></i>
-                    Loan Repayment Calculator
-                </h3>
-
-                <div class="calc-line">
-                    <span>Principal amount</span>
-                    <strong id="principalDisplay">MWK 0</strong>
-                </div>
-
-                <div class="calc-line">
-                    <span>Interest rate</span>
-                    <strong id="rateDisplay">0%</strong>
-                </div>
-
-                <div class="calc-line">
-                    <span>Interest amount</span>
-                    <strong id="interestDisplay">MWK 0</strong>
-                </div>
-
-                <div class="calc-line">
-                    <span>Repayment period</span>
-                    <strong id="periodDisplay">Not selected</strong>
-                </div>
-
-                <div class="calc-line">
-                    <span>Estimated payment date</span>
-                    <strong id="dateDisplay">Not selected</strong>
-                </div>
-
-                <div class="calc-total">
-                    <small>TOTAL ESTIMATED REPAYMENT</small>
-                    <strong id="totalDisplay">MWK 0</strong>
-                </div>
-
-                <div class="calc-line" style="border:0">
-                    <span>Illustrative weekly instalment (if applicable)</span>
-                    <strong id="instalmentDisplay">MWK 0</strong>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- STEP 3: CUSTOMER ACCOUNT -->
-
-        <section class="form-section" data-step="2">
-
-            <div class="section-title">
-
-                <div class="section-icon">
-                    <i class="fas fa-lock"></i>
-                </div>
-
-                <div>
-                    <h2>Create Your Account</h2>
-                    <p>Secure your Quick Cash customer account.</p>
-                </div>
-
-            </div>
-
-            <div class="notice">
-                Your Quick Cash account allows you to access your
-                application and receive updates. Create a new password
-                specifically for Quick Cash. Never enter your email
-                provider's password.
-            </div>
-
-            <div class="field">
-                <label>Account email address <span>*</span></label>
-                <input id="accountEmail" type="email" required
-                       autocomplete="email"
-                       placeholder="Your email address">
-                <small>Use the same email address entered in your personal information.</small>
-            </div>
-
-            <div class="field">
-                <label>Create password <span>*</span></label>
-                <input id="password" type="password" required
-                       minlength="8" autocomplete="new-password"
-                       placeholder="At least 8 characters">
-            </div>
-
-            <div class="field">
-                <label>Confirm password <span>*</span></label>
-                <input id="confirmPassword" type="password" required
-                       minlength="8" autocomplete="new-password"
-                       placeholder="Re-enter your password">
-            </div>
-
-            <div class="notice">
-                Your password is securely handled by Supabase
-                Authentication. Quick Cash staff will not be able
-                to view your password.
-            </div>
-
-        </section>
-
-
-        <!-- STEP 4: COLLATERAL -->
-
-        <section class="form-section" data-step="3">
-
-            <div class="section-title">
-
-                <div class="section-icon">
-                    <i class="fas fa-shield-halved"></i>
-                </div>
-
-                <div>
-                    <h2>Collateral Information</h2>
-                    <p>Provide details about the security you are offering.</p>
-                </div>
-
-            </div>
-
-            <div class="field">
-                <label>Collateral description <span>*</span></label>
-                <textarea id="collateralDescription" rows="4" required
-                          placeholder="Describe the item, make, model, condition and identifying details..."></textarea>
-            </div>
-
-            <div class="field">
-                <label>Estimated collateral value (MWK) <span>*</span></label>
-                <input id="collateralValue" type="number" min="1"
-                       step="1" required placeholder="Enter estimated value">
-            </div>
-
-            <div class="field">
-                <label>Collateral photograph <span>*</span></label>
-
-                <label class="collateral-upload" for="collateralPhoto">
-
-                    <i class="fas fa-camera"></i>
-
-                    <strong>Upload collateral photograph</strong>
-
-                    <small>Take a picture or choose an existing image. Maximum 5MB.</small>
-
-                    <input id="collateralPhoto" type="file"
-                           accept="image/jpeg,image/png,image/webp"
-                           required hidden>
-
-                </label>
-
-                <img id="imagePreview" class="preview-image" alt="Collateral preview">
-
-            </div>
-
-            <div class="notice">
-                Only submit photographs of items you own or are legally
-                authorised to offer as collateral. Ownership and
-                acceptability will be verified before approval.
-            </div>
-
-        </section>
-
-
-        <!-- STEP 5: SIGNATURE -->
-
-        <section class="form-section" data-step="4">
-
-            <div class="section-title">
-
-                <div class="section-icon">
-                    <i class="fas fa-signature"></i>
-                </div>
-
-                <div>
-                    <h2>Declaration & Signature</h2>
-                    <p>Review and confirm your application.</p>
-                </div>
-
-            </div>
-
-            <div class="notice">
-                By signing, you confirm that the information you have
-                provided is accurate and that you understand this is
-                an application, not an approval or guarantee of a loan.
-                The final loan agreement will be presented separately
-                before any loan is accepted.
-            </div>
-
-            <div class="signature-box">
-
-                <div class="signature-heading">
-                    <span>Draw your signature below *</span>
-                    <button type="button" id="clearSignature">
-                        <i class="fas fa-eraser"></i> Clear
-                    </button>
-                </div>
-
-                <canvas id="signatureCanvas"></canvas>
-
-                <div class="signature-hint">
-                    Use your finger or mouse to sign.
-                </div>
-
-            </div>
-
-            <label class="check-row">
-                <input type="checkbox" id="declaration" required>
-                <span>
-                    I confirm that the information provided in this
-                    application is true and accurate to the best of
-                    my knowledge.
-                </span>
-            </label>
-
-            <label class="check-row">
-                <input type="checkbox" id="privacyConsent" required>
-                <span>
-                    I have read and understood the Quick Cash privacy
-                    notice and consent to the processing of my
-                    application information for assessment,
-                    verification and loan administration.
-                </span>
-            </label>
-
-            <div class="notice">
-                Your application and signature will be securely
-                submitted. Signing this application does not constitute
-                acceptance of a loan agreement or authorisation to
-                disburse funds.
-            </div>
-
-        </section>
-
-
-        <div class="message" id="formMessage" role="alert"></div>
-
-
-        <div class="form-navigation">
-
-            <button type="button" class="nav-btn btn-back"
-                    id="backBtn" style="visibility:hidden">
-                <i class="fas fa-arrow-left"></i> Back
-            </button>
-
-            <button type="button" class="nav-btn btn-next" id="nextBtn">
-                Continue <i class="fas fa-arrow-right"></i>
-            </button>
-
-            <button type="submit" class="nav-btn btn-submit"
-                    id="submitBtn" style="display:none">
-                <i class="fas fa-paper-plane"></i> Submit Application
-            </button>
-
-        </div>
-
-    </form>
-
+<div class="intro">
+<div class="tag">QUICK CASH CUSTOMER PORTAL</div>
+<h1>Loan Application</h1>
+<p>Complete the following information to apply for a loan. Please provide accurate information and review your repayment details before submitting.</p>
+</div>
+
+<div class="progress-card" id="progressCard">
+<div class="progress-label">
+<span id="progressText">Step 1 of 5</span>
+<span id="progressPercent">20% completed</span>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div class="steps">
+<div class="step active"><span class="step-circle">1</span><span>Personal</span></div>
+<div class="step"><span class="step-circle">2</span><span>Loan</span></div>
+<div class="step"><span class="step-circle">3</span><span>Account</span></div>
+<div class="step"><span class="step-circle">4</span><span>Collateral</span></div>
+<div class="step"><span class="step-circle">5</span><span>Signature</span></div>
+</div>
+</div>
+
+<form id="applicationForm" class="form-card" novalidate>
+
+<!-- PERSONAL INFORMATION -->
+<section class="form-section active" data-step="0">
+<div class="section-title">
+<div class="section-icon"><i class="fas fa-user"></i></div>
+<div><h2>Personal Information</h2><p>Tell us about yourself.</p></div>
+</div>
+
+<div class="grid">
+<div class="field full">
+<label>Full name <span>*</span></label>
+<input id="fullName" required autocomplete="name" placeholder="Enter your full legal name">
+</div>
+
+<div class="field">
+<label>Date of birth <span>*</span></label>
+<input id="dob" type="date" required>
+</div>
+
+<div class="field">
+<label>National ID number <span>*</span></label>
+<input id="nationalId" required placeholder="Enter National ID number">
+</div>
+
+<div class="field">
+<label>Phone number <span>*</span></label>
+<input id="phone" type="tel" required autocomplete="tel" placeholder="+265...">
+</div>
+
+<div class="field">
+<label>Email address <span>*</span></label>
+<input id="email" type="email" required autocomplete="email" placeholder="example@email.com">
+</div>
+
+<div class="field full">
+<label>Residential address <span>*</span></label>
+<input id="address" required placeholder="Village, township or street">
+</div>
+
+<div class="field">
+<label>Occupation <span>*</span></label>
+<input id="occupation" required placeholder="e.g. Businessperson">
+</div>
+
+<div class="field">
+<label>Employer / Business name</label>
+<input id="employer" placeholder="Optional">
+</div>
+</div>
+</section>
+
+<!-- LOAN DETAILS -->
+<section class="form-section" data-step="1">
+<div class="section-title">
+<div class="section-icon"><i class="fas fa-money-bill-transfer"></i></div>
+<div><h2>Loan Information</h2><p>Choose your loan amount and repayment period.</p></div>
+</div>
+
+<div class="notice">
+The calculator uses the advertised flat interest rates. Your final approved loan terms will be provided in the formal loan offer.
+</div>
+
+<div class="grid">
+<div class="field">
+<label>Amount to borrow (MWK) <span>*</span></label>
+<input id="amount" type="number" min="1" step="1" required placeholder="e.g. 100000">
+</div>
+
+<div class="field">
+<label>Repayment period <span>*</span></label>
+<select id="period" required>
+<option value="">Select period</option>
+<option value="7">1 Week (15%)</option>
+<option value="14">2 Weeks (25%)</option>
+<option value="21">3 Weeks (35%)</option>
+<option value="28">4 Weeks (47%)</option>
+</select>
+</div>
+
+<div class="field full">
+<label>Proposed loan start date <span>*</span></label>
+<input id="startDate" type="date" required>
+<small>Estimated repayment date is based on this date. The actual date is confirmed at disbursement.</small>
+</div>
+</div>
+
+<div class="calculator">
+<h3><i class="fas fa-calculator" style="color:#C65D21"></i> Loan Repayment Calculator</h3>
+<div class="calc-line"><span>Principal amount</span><strong id="principalDisplay">MWK 0</strong></div>
+<div class="calc-line"><span>Interest rate</span><strong id="rateDisplay">0%</strong></div>
+<div class="calc-line"><span>Interest amount</span><strong id="interestDisplay">MWK 0</strong></div>
+<div class="calc-line"><span>Repayment period</span><strong id="periodDisplay">Not selected</strong></div>
+<div class="calc-line"><span>Estimated payment date</span><strong id="dateDisplay">Not selected</strong></div>
+<div class="calc-total"><small>TOTAL ESTIMATED REPAYMENT</small><strong id="totalDisplay">MWK 0</strong></div>
+<div class="calc-line" style="border:0"><span>Illustrative weekly instalment</span><strong id="instalmentDisplay">MWK 0</strong></div>
+</div>
+</section>
+
+<!-- ACCOUNT -->
+<section class="form-section" data-step="2">
+<div class="section-title">
+<div class="section-icon"><i class="fas fa-lock"></i></div>
+<div><h2>Create Your Account</h2><p>Secure your Quick Cash customer account.</p></div>
+</div>
+
+<div class="notice">
+Create a new password specifically for your Quick Cash account. Do not enter your email provider's password. Your Quick Cash password is securely handled by Supabase Authentication.
+</div>
+
+<div class="field">
+<label>Account email address <span>*</span></label>
+<input id="accountEmail" type="email" required autocomplete="email" placeholder="Your email address">
+<small>Must match your personal information email.</small>
+</div>
+
+<div class="field">
+<label>Create password <span>*</span></label>
+<input id="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+</div>
+
+<div class="field">
+<label>Confirm password <span>*</span></label>
+<input id="confirmPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Re-enter your password">
+</div>
+</section>
+
+<!-- COLLATERAL -->
+<section class="form-section" data-step="3">
+<div class="section-title">
+<div class="section-icon"><i class="fas fa-shield-halved"></i></div>
+<div><h2>Collateral Information</h2><p>Provide details about the security you are offering.</p></div>
+</div>
+
+<div class="field">
+<label>Collateral description <span>*</span></label>
+<textarea id="collateralDescription" rows="4" required placeholder="Describe the item, make, model, condition and identifying details..."></textarea>
+</div>
+
+<div class="field">
+<label>Estimated collateral value (MWK) <span>*</span></label>
+<input id="collateralValue" type="number" min="1" step="1" required placeholder="Enter estimated value">
+</div>
+
+<div class="field">
+<label>Collateral photograph <span>*</span></label>
+<label class="upload" for="collateralPhoto">
+<i class="fas fa-camera"></i>
+<strong>Upload collateral photograph</strong>
+<small>Take a picture or choose an existing image. Maximum 5MB.</small>
+<input id="collateralPhoto" type="file" accept="image/jpeg,image/png,image/webp" required hidden>
+</label>
+<img id="imagePreview" class="preview" alt="Collateral preview">
+</div>
+
+<div class="notice">Only submit photographs of items you own or are legally authorised to offer as collateral. Ownership and acceptability will be verified before approval.</div>
+</section>
+
+<!-- SIGNATURE -->
+<section class="form-section" data-step="4">
+<div class="section-title">
+<div class="section-icon"><i class="fas fa-signature"></i></div>
+<div><h2>Declaration & Signature</h2><p>Review and confirm your application.</p></div>
+</div>
+
+<div class="notice">
+By signing, you confirm that the information you have provided is accurate. This is an application, not an approval or guarantee of a loan. A separate loan agreement will be provided for your acceptance before disbursement.
+</div>
+
+<div class="signature-box">
+<div class="signature-heading">
+<span>Draw your signature below *</span>
+<button type="button" id="clearSignature"><i class="fas fa-eraser"></i> Clear</button>
+</div>
+<canvas id="signatureCanvas"></canvas>
+<div class="signature-hint">Use your finger or mouse to sign.</div>
+</div>
+
+<label class="check-row">
+<input type="checkbox" id="declaration" required>
+<span>I confirm that the information provided in this application is true and accurate to the best of my knowledge.</span>
+</label>
+
+<label class="check-row">
+<input type="checkbox" id="privacyConsent" required>
+<span>I have read and understood the Quick Cash privacy notice and consent to processing my information for application assessment, verification and loan administration.</span>
+</label>
+
+<div class="notice">Your application and signature will be securely submitted. Signing this application does not constitute acceptance of a loan agreement or authorisation to disburse funds.</div>
+</section>
+
+<div class="message" id="formMessage" role="alert"></div>
+
+<div class="form-navigation">
+<button type="button" class="nav-btn btn-back" id="backBtn" style="visibility:hidden">
+<i class="fas fa-arrow-left"></i> Back
+</button>
+<button type="button" class="nav-btn btn-next" id="nextBtn">
+Continue <i class="fas fa-arrow-right"></i>
+</button>
+<button type="submit" class="nav-btn btn-submit" id="submitBtn" style="display:none">
+<i class="fas fa-paper-plane"></i> Submit Application
+</button>
+</div>
+
+</form>
 </main>
 
-
 <footer class="footer">
-    <strong>QUICK CASH</strong><br>
-    Fast. Simple. Reliable.<br>
-    &copy; <span id="year"></span> Quick Cash. All rights reserved.
+<strong>QUICK CASH</strong><br>
+Fast. Simple. Reliable.<br>
+&copy; <span id="year"></span> Quick Cash. All rights reserved.
 </footer>
-
 
 <script>
 
-// ==========================================
-// SUPABASE CONFIGURATION
-// ==========================================
+// ========================================
+// SUPABASE CONNECTION
+// ========================================
 
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://dnfbdtxawsmlrbmqtyqt.supabase.co";
 
-const supabaseConfigured =
-    !SUPABASE_URL.includes("YOUR_") &&
-    !SUPABASE_ANON_KEY.includes("YOUR_");
+const SUPABASE_ANON_KEY = "sb_publishable_7iDTB1SJ9X_2zb2HVMlwjg__aNhL5K6";
 
-const supabaseClient = supabaseConfigured
-    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-    : null;
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
 
 
-// ==========================================
-// GENERAL SETTINGS
-// ==========================================
+// ========================================
+// SETTINGS
+// ========================================
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
 const sections = document.querySelectorAll(".form-section");
-const stepIndicators = document.querySelectorAll(".step");
+const indicators = document.querySelectorAll(".step");
 
 let currentStep = 0;
 
 const rates = {
-    7: 15,
-    14: 25,
-    21: 35,
-    28: 47
+    7:15,
+    14:25,
+    21:35,
+    28:47
 };
 
 const money = value =>
-    "MWK " + Number(value || 0).toLocaleString("en-US", {
-        maximumFractionDigits: 2
+    "MWK " + Number(value || 0).toLocaleString("en-US",{
+        maximumFractionDigits:2
     });
 
+function localToday(){
+    const d = new Date();
+    return d.getFullYear()+"-"+
+        String(d.getMonth()+1).padStart(2,"0")+"-"+
+        String(d.getDate()).padStart(2,"0");
+}
 
-// ==========================================
-// FORM NAVIGATION
-// ==========================================
+const startInput = document.getElementById("startDate");
+startInput.min = localToday();
+startInput.value = localToday();
+
+
+// ========================================
+// MESSAGES
+// ========================================
+
+function showMessage(message,type="error"){
+    const box = document.getElementById("formMessage");
+    box.textContent = message;
+    box.className = "message "+type;
+    box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function clearMessage(){
+    const box = document.getElementById("formMessage");
+    box.textContent = "";
+    box.className = "message";
+}
+
+
+// ========================================
+// NAVIGATION
+// ========================================
 
 const backBtn = document.getElementById("backBtn");
 const nextBtn = document.getElementById("nextBtn");
 const submitBtn = document.getElementById("submitBtn");
 
-function showMessage(message, type="error") {
+function updateNavigation(){
 
-    const box = document.getElementById("formMessage");
-
-    box.textContent = message;
-    box.className = "message " + type;
-
-    box.scrollIntoView({
-        behavior:"smooth",
-        block:"center"
+    sections.forEach((section,i)=>{
+        section.classList.toggle("active",i===currentStep);
     });
 
-}
-
-function clearMessage() {
-
-    const box = document.getElementById("formMessage");
-
-    box.textContent = "";
-    box.className = "message";
-
-}
-
-function updateNavigation() {
-
-    sections.forEach((section,index) => {
-        section.classList.toggle("active",index === currentStep);
-    });
-
-    stepIndicators.forEach((step,index) => {
-
-        step.classList.toggle("active",index === currentStep);
-        step.classList.toggle("done",index < currentStep);
-
+    indicators.forEach((step,i)=>{
+        step.classList.toggle("active",i===currentStep);
+        step.classList.toggle("done",i<currentStep);
         step.querySelector(".step-circle").textContent =
-            index < currentStep ? "✓" : index + 1;
-
+            i<currentStep ? "✓" : i+1;
     });
 
-    const progress = ((currentStep + 1) / 5) * 100;
+    const progress = (currentStep+1)/5*100;
 
-    document.getElementById("progressFill").style.width =
-        progress + "%";
-
+    document.getElementById("progressFill").style.width=progress+"%";
     document.getElementById("progressText").textContent =
-        `Step ${currentStep + 1} of 5`;
-
+        `Step ${currentStep+1} of 5`;
     document.getElementById("progressPercent").textContent =
         `${progress}% completed`;
 
-    backBtn.style.visibility =
-        currentStep === 0 ? "hidden" : "visible";
-
-    nextBtn.style.display =
-        currentStep === 4 ? "none" : "flex";
-
-    submitBtn.style.display =
-        currentStep === 4 ? "flex" : "none";
+    backBtn.style.visibility=currentStep===0?"hidden":"visible";
+    nextBtn.style.display=currentStep===4?"none":"flex";
+    submitBtn.style.display=currentStep===4?"flex":"none";
 
     clearMessage();
 
@@ -1093,107 +462,101 @@ function updateNavigation() {
 
 }
 
-function validateStep(index) {
+function validateStep(index){
 
-    const fields = sections[index].querySelectorAll(
+    const fields=sections[index].querySelectorAll(
         "input:not([type=checkbox]):not([type=file]),select,textarea"
     );
 
-    for (const field of fields) {
-
-        if (!field.checkValidity()) {
+    for(const field of fields){
+        if(!field.checkValidity()){
             field.reportValidity();
             return false;
         }
-
     }
 
-    if (index === 0) {
+    if(index===0){
 
-        const birth = new Date(document.getElementById("dob").value);
-        const today = new Date();
+        const birth=new Date(document.getElementById("dob").value);
+        const today=new Date();
 
-        const age = today.getFullYear() - birth.getFullYear() -
-            (today.getMonth() < birth.getMonth() ||
-            (today.getMonth() === birth.getMonth() &&
-            today.getDate() < birth.getDate()) ? 1 : 0);
+        let age=today.getFullYear()-birth.getFullYear();
 
-        if (isNaN(age) || age < 18) {
+        const beforeBirthday=
+            today.getMonth()<birth.getMonth() ||
+            (today.getMonth()===birth.getMonth() &&
+             today.getDate()<birth.getDate());
+
+        if(beforeBirthday) age--;
+
+        if(isNaN(age)||age<18){
             showMessage("Applicants must be at least 18 years old.");
             return false;
         }
 
-        if (birth > today) {
+        if(birth>today){
             showMessage("Date of birth cannot be in the future.");
             return false;
         }
 
-        const email = document.getElementById("email").value.trim();
-
-        if (email !== email.toLowerCase()) {
-            document.getElementById("email").value = email.toLowerCase();
-        }
-
     }
 
-    if (index === 1) {
+    if(index===1){
 
-        const amount = Number(document.getElementById("amount").value);
+        const amount=Number(document.getElementById("amount").value);
 
-        if (!Number.isFinite(amount) || amount <= 0) {
-            showMessage("Enter a valid loan amount.");
+        if(!Number.isSafeInteger(amount)||amount<=0){
+            showMessage("Enter a valid whole-number loan amount.");
             return false;
         }
 
-        const start = document.getElementById("startDate").value;
-
-        if (!start || start < localToday()) {
+        if(!startInput.value||startInput.value<localToday()){
             showMessage("Select today or a future proposed start date.");
             return false;
         }
 
     }
 
-    if (index === 2) {
+    if(index===2){
 
-        const email = document.getElementById("email").value.trim().toLowerCase();
-        const accountEmail = document.getElementById("accountEmail").value.trim().toLowerCase();
+        const email=document.getElementById("email").value.trim().toLowerCase();
+        const accountEmail=document.getElementById("accountEmail").value.trim().toLowerCase();
 
-        if (email !== accountEmail) {
+        if(email!==accountEmail){
             showMessage("Your account email must match your personal information email.");
             return false;
         }
 
-        const password = document.getElementById("password").value;
-        const confirm = document.getElementById("confirmPassword").value;
+        const password=document.getElementById("password").value;
+        const confirm=document.getElementById("confirmPassword").value;
 
-        if (password.length < 8) {
+        if(password.length<8){
             showMessage("Your password must have at least 8 characters.");
             return false;
         }
 
-        if (password !== confirm) {
+        if(password!==confirm){
             showMessage("Your passwords do not match.");
             return false;
         }
 
     }
 
-    if (index === 3) {
+    if(index===3){
 
-        const file = document.getElementById("collateralPhoto").files[0];
+        const file=document.getElementById("collateralPhoto").files[0];
 
-        if (!file) {
+        if(!file){
             showMessage("Please upload a collateral photograph.");
             return false;
         }
 
-        if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+        if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
             showMessage("Upload a JPEG, PNG or WebP image.");
             return false;
         }
 
-        if (file.size > 5 * 1024 * 1024) {
+        if(file.size>5*1024*1024){
             showMessage("The photograph must not exceed 5MB.");
             return false;
         }
@@ -1201,96 +564,62 @@ function validateStep(index) {
     }
 
     return true;
-
 }
 
-function localToday() {
-
-    const now = new Date();
-
-    const y = now.getFullYear();
-    const m = String(now.getMonth()+1).padStart(2,"0");
-    const d = String(now.getDate()).padStart(2,"0");
-
-    return `${y}-${m}-${d}`;
-
-}
-
-backBtn.addEventListener("click",() => {
-
-    if (currentStep > 0) {
+backBtn.addEventListener("click",()=>{
+    if(currentStep>0){
         currentStep--;
         updateNavigation();
     }
-
 });
 
-nextBtn.addEventListener("click",() => {
-
-    if (!validateStep(currentStep)) return;
-
+nextBtn.addEventListener("click",()=>{
+    if(!validateStep(currentStep))return;
     currentStep++;
     updateNavigation();
-
 });
 
 
-// ==========================================
+// ========================================
 // LOAN CALCULATOR
-// ==========================================
+// ========================================
 
-const amountInput = document.getElementById("amount");
-const periodInput = document.getElementById("period");
-const startInput = document.getElementById("startDate");
+const amountInput=document.getElementById("amount");
+const periodInput=document.getElementById("period");
 
-startInput.min = localToday();
-startInput.value = localToday();
+function calculateLoan(){
 
-function calculateLoan() {
+    const principal=Number(amountInput.value)||0;
+    const days=Number(periodInput.value);
+    const rate=rates[days]||0;
 
-    const principal = Number(amountInput.value) || 0;
-    const days = Number(periodInput.value);
-    const rate = rates[days] || 0;
+    const interest=principal*rate/100;
+    const total=principal+interest;
 
-    const interest = principal * rate / 100;
-    const total = principal + interest;
+    document.getElementById("principalDisplay").textContent=money(principal);
+    document.getElementById("rateDisplay").textContent=rate+"%";
+    document.getElementById("interestDisplay").textContent=money(interest);
 
-    document.getElementById("principalDisplay").textContent =
-        money(principal);
+    document.getElementById("periodDisplay").textContent=
+        days?days+" days":"Not selected";
 
-    document.getElementById("rateDisplay").textContent =
-        rate + "%";
+    document.getElementById("totalDisplay").textContent=money(total);
 
-    document.getElementById("interestDisplay").textContent =
-        money(interest);
+    document.getElementById("instalmentDisplay").textContent=
+        days?money(total/(days/7)):money(0);
 
-    document.getElementById("periodDisplay").textContent =
-        days ? days + " days" : "Not selected";
+    if(startInput.value&&days){
 
-    document.getElementById("totalDisplay").textContent =
-        money(total);
+        const date=new Date(startInput.value+"T12:00:00");
+        date.setDate(date.getDate()+days);
 
-    document.getElementById("instalmentDisplay").textContent =
-        days ? money(total / (days / 7)) : money(0);
-
-    if (startInput.value && days) {
-
-        const date = new Date(startInput.value + "T12:00:00");
-
-        date.setDate(date.getDate() + days);
-
-        document.getElementById("dateDisplay").textContent =
-            date.toLocaleDateString("en-GB", {
-                day:"2-digit",
-                month:"short",
-                year:"numeric"
+        document.getElementById("dateDisplay").textContent=
+            date.toLocaleDateString("en-GB",{
+                day:"2-digit",month:"short",year:"numeric"
             });
 
-    } else {
-
-        document.getElementById("dateDisplay").textContent =
-            "Not selected";
-
+    }else{
+        document.getElementById("dateDisplay").textContent="Not selected";
     }
 
 }
@@ -1298,248 +627,229 @@ function calculateLoan() {
 amountInput.addEventListener("input",calculateLoan);
 periodInput.addEventListener("change",calculateLoan);
 startInput.addEventListener("change",calculateLoan);
-
 calculateLoan();
 
 
-// ==========================================
+// ========================================
 // EMAIL SYNCHRONISATION
-// ==========================================
+// ========================================
 
-document.getElementById("email").addEventListener("input",event => {
-
-    document.getElementById("accountEmail").value =
+document.getElementById("email").addEventListener("input",event=>{
+    document.getElementById("accountEmail").value=
         event.target.value.trim().toLowerCase();
-
 });
 
 
-// ==========================================
-// COLLATERAL PREVIEW
-// ==========================================
+// ========================================
+// COLLATERAL IMAGE PREVIEW
+// ========================================
 
-document.getElementById("collateralPhoto")
-.addEventListener("change",event => {
+document.getElementById("collateralPhoto").addEventListener("change",event=>{
 
-    const file = event.target.files[0];
+    const file=event.target.files[0];
+    const preview=document.getElementById("imagePreview");
 
-    if (!file) return;
-
-    const preview = document.getElementById("imagePreview");
-
-    preview.src = URL.createObjectURL(file);
-    preview.style.display = "block";
-
-});
-
-
-// ==========================================
-// DIGITAL SIGNATURE
-// ==========================================
-
-const canvas = document.getElementById("signatureCanvas");
-const ctx = canvas.getContext("2d");
-
-let drawing = false;
-let hasSignature = false;
-let lastPoint = null;
-
-function resizeCanvas() {
-
-    const rect = canvas.getBoundingClientRect();
-
-    const ratio = window.devicePixelRatio || 1;
-
-    const saved = hasSignature
-        ? canvas.toDataURL()
-        : null;
-
-    canvas.width = rect.width * ratio;
-    canvas.height = 180 * ratio;
-
-    ctx.setTransform(ratio,0,0,ratio,0,0);
-
-    ctx.strokeStyle = "#292522";
-    ctx.lineWidth = 2.2;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-
-    if (saved) {
-
-        const img = new Image();
-
-        img.onload = () => {
-            ctx.drawImage(img,0,0,rect.width,180);
-        };
-
-        img.src = saved;
-
+    if(!file){
+        preview.style.display="none";
+        return;
     }
 
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type) ||
+       file.size>5*1024*1024){
+
+        event.target.value="";
+        preview.style.display="none";
+        showMessage("Choose a JPEG, PNG or WebP photograph up to 5MB.");
+        return;
+    }
+
+    preview.src=URL.createObjectURL(file);
+    preview.style.display="block";
+});
+
+
+// ========================================
+// DIGITAL SIGNATURE
+// ========================================
+
+const canvas=document.getElementById("signatureCanvas");
+const ctx=canvas.getContext("2d");
+
+let drawing=false;
+let hasSignature=false;
+let lastPoint=null;
+
+function resizeCanvas(){
+
+    const rect=canvas.getBoundingClientRect();
+    const ratio=window.devicePixelRatio||1;
+
+    const saved=hasSignature?canvas.toDataURL():null;
+
+    canvas.width=rect.width*ratio;
+    canvas.height=180*ratio;
+
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    ctx.strokeStyle="#292522";
+    ctx.lineWidth=2.2;
+    ctx.lineCap="round";
+    ctx.lineJoin="round";
+
+    if(saved){
+        const img=new Image();
+        img.onload=()=>ctx.drawImage(img,0,0,rect.width,180);
+        img.src=saved;
+    }
 }
 
-function getPoint(event) {
-
-    const rect = canvas.getBoundingClientRect();
-
+function getPoint(event){
+    const rect=canvas.getBoundingClientRect();
     return {
-        x:event.clientX - rect.left,
-        y:event.clientY - rect.top
+        x:event.clientX-rect.left,
+        y:event.clientY-rect.top
     };
-
 }
 
-canvas.addEventListener("pointerdown",event => {
+canvas.addEventListener("pointerdown",event=>{
 
     event.preventDefault();
-
-    drawing = true;
-    hasSignature = true;
-
-    lastPoint = getPoint(event);
-
+    drawing=true;
+    hasSignature=true;
+    lastPoint=getPoint(event);
     canvas.setPointerCapture(event.pointerId);
+
+    // Draw a dot for a tap or short stroke
+    ctx.beginPath();
+    ctx.arc(lastPoint.x,lastPoint.y,1.1,0,Math.PI*2);
+    ctx.fill();
 
 });
 
-canvas.addEventListener("pointermove",event => {
+canvas.addEventListener("pointermove",event=>{
 
-    if (!drawing) return;
+    if(!drawing)return;
 
     event.preventDefault();
 
-    const point = getPoint(event);
+    const point=getPoint(event);
 
     ctx.beginPath();
     ctx.moveTo(lastPoint.x,lastPoint.y);
     ctx.lineTo(point.x,point.y);
     ctx.stroke();
 
-    lastPoint = point;
-
+    lastPoint=point;
 });
 
-function stopDrawing() {
-
-    drawing = false;
-    lastPoint = null;
-
+function stopDrawing(){
+    drawing=false;
+    lastPoint=null;
 }
 
 canvas.addEventListener("pointerup",stopDrawing);
 canvas.addEventListener("pointercancel",stopDrawing);
 
-document.getElementById("clearSignature")
-.addEventListener("click",() => {
-
+document.getElementById("clearSignature").addEventListener("click",()=>{
     ctx.clearRect(0,0,canvas.width,canvas.height);
-
-    hasSignature = false;
-
+    hasSignature=false;
 });
 
 window.addEventListener("resize",resizeCanvas);
-
 setTimeout(resizeCanvas,100);
 
 
-// ==========================================
-// SUBMIT APPLICATION
-// ==========================================
-
-submitBtn.addEventListener("click",event => {
-
-    // The form submit handler below performs submission.
-});
+// ========================================
+// APPLICATION SUBMISSION
+// ========================================
 
 document.getElementById("applicationForm")
-.addEventListener("submit",async event => {
+.addEventListener("submit",async event=>{
 
     event.preventDefault();
 
-    if (!validateStep(4)) return;
+    if(!validateStep(4))return;
 
-    if (!document.getElementById("declaration").checked) {
+    if(!document.getElementById("declaration").checked){
         showMessage("Please accept the applicant declaration.");
         return;
     }
 
-    if (!document.getElementById("privacyConsent").checked) {
+    if(!document.getElementById("privacyConsent").checked){
         showMessage("Please provide privacy consent.");
         return;
     }
 
-    if (!hasSignature) {
+    if(!hasSignature){
         showMessage("Please provide your digital signature.");
         return;
     }
 
-    if (!supabaseClient) {
-        showMessage("Supabase is not configured. Add your project URL and publishable key.");
+    const file=document.getElementById("collateralPhoto").files[0];
+
+    if(!file){
+        showMessage("Please upload your collateral photograph.");
         return;
     }
 
-    const file = document.getElementById("collateralPhoto").files[0];
-
-    submitBtn.disabled = true;
-    submitBtn.innerHTML =
+    submitBtn.disabled=true;
+    submitBtn.innerHTML=
         '<i class="fas fa-spinner fa-spin"></i> Processing...';
 
-    let uploadedPath = null;
+    let uploadedPath=null;
 
-    try {
+    try{
 
-        const email = document.getElementById("email")
+        const email=document.getElementById("email")
             .value.trim().toLowerCase();
 
-        const password = document.getElementById("password").value;
+        const password=document.getElementById("password").value;
 
-        // Create customer account
-        const {data:authData,error:authError} =
+        // CREATE CUSTOMER ACCOUNT
+
+        const {data:authData,error:authError}=
             await supabaseClient.auth.signUp({
-
                 email,
                 password,
-
-                options: {
-                    data: {
+                options:{
+                    data:{
                         full_name:document.getElementById("fullName").value.trim()
                     }
                 }
-
             });
 
-        if (authError) throw authError;
+        if(authError)throw authError;
 
-        if (!authData.user) {
+        if(!authData.user){
             throw new Error("Customer account could not be created.");
         }
 
-        if (!authData.session) {
+        // Require an authenticated session for private storage and submission.
+        if(!authData.session){
 
             throw new Error(
                 "Your account was created, but email confirmation is required. " +
-                "Please verify your email and sign in before submitting your application. " +
-                "Contact Quick Cash if you need assistance."
+                "Please verify your email, then sign in to continue your application. " +
+                "Your account has not been deleted."
             );
 
         }
 
-        const userId = authData.user.id;
+        const userId=authData.user.id;
 
-        // Upload collateral photograph
-        const extension = file.name.split(".").pop().toLowerCase();
+        // UPLOAD COLLATERAL
 
-        const allowedExtensions = ["jpg","jpeg","png","webp"];
+        const extension=file.name.split(".").pop().toLowerCase();
 
-        if (!allowedExtensions.includes(extension)) {
+        const allowedExtensions=["jpg","jpeg","png","webp"];
+
+        if(!allowedExtensions.includes(extension)){
             throw new Error("Invalid photograph file extension.");
         }
 
-        const filePath =
+        const filePath=
             `${userId}/${crypto.randomUUID()}.${extension}`;
 
-        const {error:uploadError} =
+        const {error:uploadError}=
             await supabaseClient.storage
             .from("collateral")
             .upload(filePath,file,{
@@ -1547,30 +857,30 @@ document.getElementById("applicationForm")
                 upsert:false
             });
 
-        if (uploadError) throw uploadError;
+        if(uploadError)throw uploadError;
 
-        uploadedPath = filePath;
+        uploadedPath=filePath;
 
-        // Calculate values again before saving
-        const principal = Number(amountInput.value);
-        const days = Number(periodInput.value);
-        const rate = rates[days];
+        // RECALCULATE LOAN
 
-        const interest = principal * rate / 100;
-        const total = principal + interest;
+        const principal=Number(amountInput.value);
+        const days=Number(periodInput.value);
+        const rate=rates[days];
 
-        const startDate = startInput.value;
+        const interest=principal*rate/100;
+        const total=principal+interest;
 
-        const due = new Date(startDate + "T12:00:00");
-        due.setDate(due.getDate() + days);
+        const due=new Date(startInput.value+"T12:00:00");
+        due.setDate(due.getDate()+days);
 
-        const dueDate =
-            due.getFullYear() + "-" +
-            String(due.getMonth()+1).padStart(2,"0") + "-" +
+        const dueDate=
+            due.getFullYear()+"-"+
+            String(due.getMonth()+1).padStart(2,"0")+"-"+
             String(due.getDate()).padStart(2,"0");
 
-        // Submit application
-        const application = {
+        // BUILD APPLICATION RECORD
+
+        const application={
 
             user_id:userId,
 
@@ -1578,18 +888,17 @@ document.getElementById("applicationForm")
             date_of_birth:document.getElementById("dob").value,
             national_id:document.getElementById("nationalId").value.trim(),
             phone_number:document.getElementById("phone").value.trim(),
-            email,
+            email:email,
             residential_address:document.getElementById("address").value.trim(),
-            district:document.getElementById("district").value,
             occupation:document.getElementById("occupation").value.trim(),
-            employer:document.getElementById("employer").value.trim() || null,
+            employer:document.getElementById("employer").value.trim()||null,
 
             requested_amount:principal,
             repayment_period:days,
             interest_rate:rate,
             interest_amount:interest,
             total_repayment:total,
-            expected_start_date:startDate,
+            expected_start_date:startInput.value,
             estimated_payment_date:dueDate,
 
             collateral_description:
@@ -1606,63 +915,66 @@ document.getElementById("applicationForm")
             privacy_consent:true,
 
             status:"pending"
-
         };
 
-        const {data:result,error:insertError} =
+        // SAVE APPLICATION
+
+        const {data:result,error:insertError}=
             await supabaseClient
             .from("loan_applications")
             .insert(application)
             .select("id")
             .single();
 
-        if (insertError) throw insertError;
+        if(insertError)throw insertError;
+
+        // SUCCESS
 
         showMessage(
-            "Your application has been submitted successfully. " +
-            "Your reference number is " + result.id +
-            ". Please keep it for future reference.",
+            "Your application was submitted successfully. Reference number: "+
+            result.id+
+            ". Please keep this reference number.",
             "success"
         );
 
-        document.getElementById("applicationForm").reset();
+        sections.forEach(section=>section.classList.remove("active"));
 
-        // Clear signature and preview
+        document.querySelector(".form-navigation").style.display="none";
+        document.getElementById("progressCard").style.display="none";
+
+        // Clear signature and image preview
         ctx.clearRect(0,0,canvas.width,canvas.height);
-        hasSignature = false;
+        hasSignature=false;
 
-        document.getElementById("imagePreview").style.display = "none";
+        document.getElementById("imagePreview").style.display="none";
 
-        document.getElementById("totalDisplay").textContent = "MWK 0";
+        document.getElementById("formMessage").scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+        });
 
-        // Hide navigation after successful submission
-        backBtn.style.display = "none";
-        nextBtn.style.display = "none";
-        submitBtn.style.display = "none";
-
-        document.querySelector(".progress-card").style.display = "none";
-
-        // Keep the success message visible
-        sections.forEach(section => section.classList.remove("active"));
-
-    } catch(error) {
-
-        // Remove orphaned collateral upload if database insertion failed
-        if (uploadedPath) {
-
-            await supabaseClient.storage
-                .from("collateral")
-                .remove([uploadedPath]);
-
-        }
+    }catch(error){
 
         console.error("Quick Cash application error:",error);
 
-        showMessage(error.message || "Unable to submit application. Please try again.");
+        // Remove uploaded file if application saving failed.
+        if(uploadedPath){
 
-        submitBtn.disabled = false;
+            const {error:cleanupError}=
+                await supabaseClient.storage
+                .from("collateral")
+                .remove([uploadedPath]);
 
-        submitBtn.innerHTML =
+            if(cleanupError){
+                console.error("Collateral cleanup error:",cleanupError);
+            }
+
+        }
+
+        showMessage(error.message||"Unable to submit your application. Please try again.");
+
+        submitBtn.disabled=false;
+        submitBtn.innerHTML=
             '<i class="fas fa-paper-plane"></i> Submit Application';
 
     }
@@ -1670,6 +982,5 @@ document.getElementById("applicationForm")
 });
 
 </script>
-
 </body>
 </html>
