@@ -2,1380 +2,1219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#C65D21">
-
-<title>Quick Cash | Fast. Simple. Reliable.</title>
-<meta name="description" content="Quick Cash offers convenient short-term financial lending solutions in Malawi.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<style>
-:root {
-    --primary: #C65D21;
-    --primary-dark: #8F3D16;
-    --secondary: #D7D7D7;
-    --white: #FFFFFF;
-    --dark: #242424;
-    --muted: #777777;
-    --light: #F8F6F4;
-    --border: #EAE5E1;
-    --shadow: 0 12px 35px rgba(75,35,15,.08);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 25px;
-}
-
-body {
-    font-family: 'DM Sans', sans-serif;
-    color: var(--dark);
-    background: white;
-    overflow-x: hidden;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button {
-    font: inherit;
-}
-
-.container {
-    width: min(1120px, 90%);
-    margin: auto;
-}
-
-.section {
-    padding: 85px 0;
-}
-
-.section-heading {
-    text-align: center;
-    margin-bottom: 42px;
-}
-
-.section-heading .eyebrow {
-    color: var(--primary);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.section-heading h2 {
-    font-family: 'Manrope', sans-serif;
-    font-size: clamp(27px, 4vw, 38px);
-    font-weight: 800;
-    margin-bottom: 12px;
-}
-
-.section-heading p {
-    color: var(--muted);
-    max-width: 580px;
-    margin: auto;
-    line-height: 1.8;
-    font-size: 13px;
-}
-
-/* HERO */
-
-.hero {
-    height: 430px;
-    min-height: 390px;
-    position: relative;
-    background: var(--primary-dark);
-    color: white;
-    overflow: hidden;
-}
-
-.hero-slides {
-    position: absolute;
-    inset: 0;
-}
-
-.hero-slide {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    opacity: 0;
-    transition: opacity 1.2s ease;
-}
-
-.hero-slide.active {
-    opacity: 1;
-    animation: zoom 7s linear;
-}
-
-@keyframes zoom {
-    from { transform: scale(1); }
-    to { transform: scale(1.08); }
-}
-
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(45,19,7,.92),
-        rgba(93,38,12,.75),
-        rgba(65,30,12,.38)
-    );
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.hero-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 0;
-}
-
-.logo img {
-    display: block;
-    width: 155px;
-    max-height: 65px;
-    object-fit: contain;
-    object-position: left center;
-}
-
-.menu-btn {
-    width: 43px;
-    height: 43px;
-    border: 1px solid rgba(255,255,255,.6);
-    border-radius: 9px;
-    background: rgba(255,255,255,.12);
-    color: white;
-    font-size: 19px;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-}
-
-.hero-body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    max-width: 650px;
-    padding-bottom: 30px;
-}
-
-.hero-body h1 {
-    font-family: 'Manrope', sans-serif;
-    font-size: clamp(33px, 5.5vw, 53px);
-    line-height: 1.13;
-    font-weight: 800;
-    margin-bottom: 16px;
-}
-
-.hero-body h1 span {
-    color: #FFB27F;
-}
-
-.hero-body p {
-    font-size: 14px;
-    line-height: 1.8;
-    color: #F1E7E0;
-    max-width: 470px;
-    margin-bottom: 24px;
-}
-
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.btn {
-    padding: 13px 23px;
-    border-radius: 6px;
-    font-weight: 700;
-    font-size: 12px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    transition: .25s;
-}
-
-.btn-primary {
-    background: var(--primary);
-    color: white;
-}
-
-.btn-primary:hover {
-    background: #E87835;
-    transform: translateY(-2px);
-}
-
-.btn-outline {
-    background: transparent;
-    color: white;
-    border: 1px solid rgba(255,255,255,.8);
-}
-
-.btn-outline:hover {
-    background: white;
-    color: var(--primary);
-}
-
-.slide-indicators {
-    position: absolute;
-    bottom: 19px;
-    right: 5%;
-    z-index: 3;
-    display: flex;
-    gap: 7px;
-}
-
-.slide-dot {
-    width: 8px;
-    height: 8px;
-    border: none;
-    border-radius: 20px;
-    background: rgba(255,255,255,.5);
-    cursor: pointer;
-    transition: .3s;
-}
-
-.slide-dot.active {
-    width: 25px;
-    background: white;
-}
-
-/* HAMBURGER MENU */
-
-.menu-panel {
-    position: absolute;
-    z-index: 10;
-    top: 75px;
-    right: 5%;
-    width: 220px;
-    padding: 10px;
-    background: white;
-    color: var(--dark);
-    border-radius: 9px;
-    box-shadow: 0 15px 40px rgba(0,0,0,.2);
-    display: none;
-}
-
-.menu-panel.show {
-    display: block;
-    animation: menuIn .2s ease;
-}
-
-@keyframes menuIn {
-    from { opacity: 0; transform: translateY(-8px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.menu-panel a {
-    display: block;
-    padding: 12px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.menu-panel a:hover {
-    background: #FFF1E8;
-    color: var(--primary);
-}
-
-/* ABOUT */
-
-.about-content {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    gap: 60px;
-    align-items: center;
-}
-
-.about-text .eyebrow {
-    color: var(--primary);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 14px;
-}
-
-.about-text h2 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 34px;
-    line-height: 1.25;
-    margin-bottom: 20px;
-}
-
-.about-text h2 span {
-    color: var(--primary);
-}
-
-.about-text p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 2;
-    margin-bottom: 13px;
-}
-
-.about-points {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 17px;
-    margin-top: 25px;
-}
-
-.about-point {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.about-point i {
-    color: var(--primary);
-}
-
-.about-visual {
-    background: linear-gradient(145deg,#C65D21,#8F3D16);
-    min-height: 300px;
-    border-radius: 12px;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: white;
-    padding: 35px;
-}
-
-.about-visual::before,
-.about-visual::after {
-    content: "";
-    position: absolute;
-    border: 1px solid rgba(255,255,255,.17);
-    border-radius: 50%;
-}
-
-.about-visual::before {
-    width: 260px;
-    height: 260px;
-}
-
-.about-visual::after {
-    width: 340px;
-    height: 340px;
-}
-
-.about-visual i {
-    font-size: 55px;
-    margin-bottom: 20px;
-    position: relative;
-    z-index: 1;
-}
-
-.about-visual h3,
-.about-visual p {
-    position: relative;
-    z-index: 1;
-}
-
-.about-visual h3 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 23px;
-    margin-bottom: 10px;
-}
-
-.about-visual p {
-    color: #FFE5D5;
-    font-size: 12px;
-    line-height: 1.8;
-    max-width: 260px;
-}
-
-/* INTEREST RATES */
-
-.rates {
-    background: var(--light);
-}
-
-.rates-card {
-    max-width: 760px;
-    margin: auto;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-}
-
-.rates-header {
-    background: var(--primary);
-    color: white;
-    padding: 24px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.rates-header h3 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 18px;
-}
-
-.rates-header p {
-    font-size: 11px;
-    color: #FFE1CE;
-    margin-top: 5px;
-}
-
-.rates-header i {
-    font-size: 30px;
-    opacity: .8;
-}
-
-.rate-row {
-    padding: 21px 30px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-    transition: .2s;
-}
-
-.rate-row:last-child {
-    border-bottom: none;
-}
-
-.rate-row:hover {
-    background: #FFF9F5;
-}
-
-.rate-period {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.rate-number {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: #FFF0E7;
-    color: var(--primary);
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    font-size: 12px;
-}
-
-.rate-period strong {
-    font-size: 14px;
-}
-
-.rate-period small {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-    margin-top: 3px;
-}
-
-.rate-value {
-    color: var(--primary);
-    font-size: 23px;
-    font-weight: 800;
-    font-family: 'Manrope', sans-serif;
-}
-
-.rate-note {
-    max-width: 760px;
-    margin: 17px auto 0;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.8;
-    text-align: center;
-}
-
-/* REQUIREMENTS */
-
-.requirements-grid {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 22px;
-    max-width: 750px;
-    margin: auto;
-}
-
-.requirement-card {
-    padding: 30px;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    background: white;
-    transition: .3s;
-}
-
-.requirement-card:hover {
-    border-color: var(--primary);
-    transform: translateY(-5px);
-    box-shadow: var(--shadow);
-}
-
-.requirement-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 10px;
-    background: #FFF0E7;
-    color: var(--primary);
-    display: grid;
-    place-items: center;
-    font-size: 22px;
-    margin-bottom: 20px;
-}
-
-.requirement-card h3 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 17px;
-    margin-bottom: 9px;
-}
-
-.requirement-card p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-/* APPLICATION CALL TO ACTION */
-
-.apply-cta {
-    background: linear-gradient(110deg,#C65D21,#8F3D16);
-    color: white;
-    padding: 55px 0;
-}
-
-.apply-cta-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
-
-.apply-cta h2 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 27px;
-    margin-bottom: 9px;
-}
-
-.apply-cta p {
-    color: #FFE3D1;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.apply-cta .btn {
-    background: white;
-    color: var(--primary);
-    white-space: nowrap;
-}
-
-.apply-cta .btn:hover {
-    background: #FFE7D8;
-}
-
-/* FOOTER */
-
-.footer {
-    background: #302018;
-    color: white;
-    padding: 55px 0 0;
-}
-
-.footer-content {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 50px;
-    padding-bottom: 40px;
-}
-
-.footer-logo img {
-    width: 155px;
-    max-height: 65px;
-    object-fit: contain;
-    object-position: left center;
-}
-
-.footer-about p {
-    color: #D5C8C1;
-    font-size: 12px;
-    line-height: 1.9;
-    max-width: 300px;
-    margin-top: 18px;
-}
-
-.footer h4 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 14px;
-    margin-bottom: 20px;
-}
-
-.footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-}
-
-.footer-links a,
-.footer-links span {
-    color: #D5C8C1;
-    font-size: 12px;
-    transition: .2s;
-}
-
-.footer-links a:hover {
-    color: #FFAD7B;
-    padding-left: 4px;
-}
-
-.footer-links i {
-    margin-right: 8px;
-    color: #F39B68;
-}
-
-.footer-bottom {
-    border-top: 1px solid rgba(255,255,255,.14);
-    padding: 20px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    color: #CDBBB1;
-    font-size: 11px;
-}
-
-/* BACK TO TOP */
-
-.back-top {
-    position: fixed;
-    bottom: 22px;
-    right: 20px;
-    width: 42px;
-    height: 42px;
-    background: var(--primary);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    display: none;
-    z-index: 20;
-    box-shadow: 0 5px 15px rgba(0,0,0,.15);
-}
-
-.back-top.show {
-    display: grid;
-    place-items: center;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:760px) {
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#C65D21">
+  <title>Quick Cash | Fast and Convenient Loans</title>
+
+  <style>
+    :root {
+      --primary: #C65D21;
+      --primary-dark: #8F3D16;
+      --secondary: #D7D7D7;
+      --background: #fffaf6;
+      --white: #ffffff;
+      --text: #292522;
+      --muted: #766b64;
+      --border: #eee2d9;
+      --soft: #fff0e5;
+      --dark: #251d18;
+      --shadow: 0 8px 28px rgba(65, 35, 17, .08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--background);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    /* HERO */
 
     .hero {
-        height: 420px;
-        min-height: 420px;
+      height: 380px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background: var(--primary-dark);
     }
 
-    .hero-body h1 {
-        font-size: 36px;
+    .slides,
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
     }
 
-    .section {
-        padding: 65px 0;
+    .slide {
+      background-position: center;
+      background-size: cover;
+      opacity: 0;
+      transition: opacity 1s ease;
+      transform: scale(1.03);
     }
 
-    .about-content {
-        grid-template-columns: 1fr;
-        gap: 35px;
+    .slide.active {
+      opacity: 1;
+      animation: zoom 7s ease-in-out infinite alternate;
     }
 
-    .about-text h2 {
-        font-size: 29px;
+    @keyframes zoom {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.10); }
     }
 
-    .about-visual {
-        min-height: 250px;
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        100deg,
+        rgba(65, 25, 5, .88),
+        rgba(143, 61, 22, .68),
+        rgba(198, 93, 33, .30)
+      );
+      z-index: 1;
     }
 
-    .footer-content {
-        grid-template-columns: 1fr 1fr;
-        gap: 35px 20px;
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 19px 6%;
+      display: flex;
+      flex-direction: column;
     }
 
-    .footer-about {
-        grid-column: 1/-1;
+    .topbar {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-}
-
-@media(max-width:500px) {
-
-    .hero {
-        height: 405px;
-        min-height: 405px;
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .logo img {
-        width: 130px;
-        max-height: 55px;
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 8px;
     }
 
-    .hero-body h1 {
-        font-size: 32px;
+    .logo-text {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -.7px;
+      color: white;
     }
 
-    .hero-body p {
-        font-size: 12px;
+    .logo-text span {
+      color: #ffd0ad;
+    }
+
+    .menu-toggle {
+      width: 45px;
+      height: 45px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 11px;
+      background: rgba(255,255,255,.13);
+      color: white;
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 25px 0 35px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      padding: 6px 13px;
+      border-radius: 30px;
+      background: rgba(255,255,255,.17);
+      border: 1px solid rgba(255,255,255,.3);
+      color: #ffe2cf;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(34px, 5vw, 53px);
+      line-height: 1.12;
+      max-width: 700px;
+      margin-bottom: 13px;
+      font-weight: 900;
+    }
+
+    .hero-content p {
+      max-width: 560px;
+      color: #fff0e6;
+      font-size: 15px;
+      margin-bottom: 23px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .btn {
-        padding: 12px 17px;
-        font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 23px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .25s;
     }
 
-    .about-points {
-        grid-template-columns: 1fr;
+    .btn-primary {
+      background: white;
+      color: var(--primary-dark);
     }
 
-    .rate-row {
-        padding: 17px 20px;
+    .btn-primary:hover {
+      background: #ffe0ca;
+      transform: translateY(-2px);
     }
 
-    .rate-value {
-        font-size: 21px;
+    .btn-outline {
+      border: 1px solid white;
+      color: white;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--primary-dark);
+    }
+
+    .slider-dots {
+      position: absolute;
+      z-index: 3;
+      bottom: 17px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border: 0;
+      border-radius: 20px;
+      background: rgba(255,255,255,.55);
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .slider-dot.active {
+      width: 25px;
+      background: white;
+    }
+
+    /* SIDE MENU */
+
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      z-index: 90;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+    }
+
+    .menu-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .side-menu {
+      position: fixed;
+      top: 0;
+      right: -310px;
+      width: 290px;
+      max-width: 85%;
+      height: 100%;
+      background: white;
+      z-index: 100;
+      padding: 25px 22px;
+      transition: .35s ease;
+      box-shadow: -10px 0 35px rgba(0,0,0,.15);
+    }
+
+    .side-menu.open {
+      right: 0;
+    }
+
+    .side-menu-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 23px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .side-menu-top strong {
+      color: var(--primary);
+      font-size: 21px;
+    }
+
+    .close-menu {
+      border: 0;
+      background: var(--soft);
+      color: var(--primary-dark);
+      width: 37px;
+      height: 37px;
+      border-radius: 9px;
+      font-size: 21px;
+      cursor: pointer;
+    }
+
+    .side-menu nav {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .side-menu nav a {
+      padding: 12px 13px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4c4038;
+      transition: .2s;
+    }
+
+    .side-menu nav a:hover {
+      background: var(--soft);
+      color: var(--primary);
+    }
+
+    .menu-apply {
+      display: block;
+      background: var(--primary);
+      color: white !important;
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    /* GENERAL SECTIONS */
+
+    .section {
+      padding: 65px 6%;
+    }
+
+    .section-inner {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading span {
+      color: var(--primary);
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      color: #34251c;
+      font-size: clamp(26px, 4vw, 35px);
+      margin-top: 7px;
+      line-height: 1.25;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 580px;
+      margin: 10px auto 0;
+    }
+
+    /* ABOUT */
+
+    .about {
+      background: white;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-size: 30px;
+      line-height: 1.25;
+      color: #34251c;
+      margin-bottom: 17px;
+    }
+
+    .about-text h2 span {
+      color: var(--primary);
+    }
+
+    .about-text p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 13px;
+    }
+
+    .about-highlight {
+      background: var(--soft);
+      border-radius: 15px;
+      padding: 27px;
+      border: 1px solid #f3dfd0;
+    }
+
+    .highlight-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--primary);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+      margin-bottom: 16px;
+    }
+
+    .about-highlight h3 {
+      font-size: 19px;
+      margin-bottom: 9px;
+      color: var(--primary-dark);
+    }
+
+    .about-highlight p {
+      color: #715b4d;
+      font-size: 14px;
+    }
+
+    /* INTEREST RATES */
+
+    .rates-section {
+      background: #fff7f1;
+    }
+
+    .rates-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .rate-card {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 24px 15px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: .25s;
+    }
+
+    .rate-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+
+    .rate-card .period {
+      font-size: 14px;
+      font-weight: 700;
+      color: #62554c;
+    }
+
+    .rate-card .percentage {
+      font-size: 34px;
+      color: var(--primary);
+      font-weight: 900;
+      margin: 10px 0 3px;
+    }
+
+    .rate-card small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .rate-note {
+      max-width: 750px;
+      margin: 23px auto 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* REQUIREMENTS */
+
+    .requirements {
+      background: white;
     }
 
     .requirements-grid {
-        gap: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      max-width: 850px;
+      margin: auto;
     }
 
     .requirement-card {
-        padding: 18px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 25px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .requirement-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--soft);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-size: 22px;
     }
 
     .requirement-card h3 {
-        font-size: 14px;
+      font-size: 16px;
+      margin-bottom: 5px;
     }
 
     .requirement-card p {
-        font-size: 11px;
+      color: var(--muted);
+      font-size: 13px;
     }
 
-    .apply-cta-content {
-        flex-direction: column;
-        align-items: flex-start;
+    /* HOW IT WORKS */
+
+    .process {
+      background: #fff7f1;
     }
 
-    .apply-cta h2 {
-        font-size: 23px;
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
 
-    .footer-content {
-        grid-template-columns: 1fr;
-        gap: 30px;
+    .step-card {
+      padding: 24px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-align: center;
     }
 
-    .footer-about {
-        grid-column: auto;
+    .step-number {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 13px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .step-card h3 {
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* CTA */
+
+    .cta-section {
+      padding: 55px 6%;
+      background: linear-gradient(120deg, #87370e, #C65D21);
+      color: white;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(25px, 4vw, 34px);
+      margin-bottom: 10px;
+    }
+
+    .cta-section p {
+      font-size: 14px;
+      color: #ffeadc;
+      margin-bottom: 21px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #251d18;
+      color: #eee2d9;
+      padding: 45px 6% 20px;
+    }
+
+    .footer-inner {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 35px;
+      padding-bottom: 30px;
+    }
+
+    .footer-brand {
+      font-size: 24px;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand span {
+      color: #e87832;
+    }
+
+    .footer-column p {
+      color: #c8b8ad;
+      font-size: 13px;
+      max-width: 340px;
+    }
+
+    .footer-column h3 {
+      color: white;
+      font-size: 15px;
+      margin-bottom: 13px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: #c8b8ad;
+      font-size: 13px;
+      margin: 8px 0;
+      transition: .2s;
+    }
+
+    .footer-column a:hover {
+      color: #ffb17f;
     }
 
     .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 17px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: #a99b91;
+      font-size: 12px;
     }
 
-}
-</style>
+    /* BACK TO TOP */
+
+    .back-top {
+      position: fixed;
+      bottom: 22px;
+      right: 20px;
+      width: 43px;
+      height: 43px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--primary);
+      color: white;
+      font-size: 21px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+      z-index: 50;
+    }
+
+    .back-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .rates-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        height: 340px;
+        min-height: 320px;
+      }
+
+      .hero-inner {
+        padding: 14px 5%;
+      }
+
+      .logo img {
+        width: 41px;
+        height: 41px;
+      }
+
+      .logo-text {
+        font-size: 20px;
+      }
+
+      .hero-content {
+        padding: 15px 0 30px;
+      }
+
+      .hero-content h1 {
+        font-size: 35px;
+      }
+
+      .hero-content p {
+        font-size: 13px;
+        max-width: 390px;
+        margin-bottom: 18px;
+      }
+
+      .hero-label {
+        font-size: 10px;
+      }
+
+      .btn {
+        padding: 11px 17px;
+        font-size: 13px;
+      }
+
+      .section {
+        padding: 48px 5%;
+      }
+
+      .section-heading {
+        margin-bottom: 27px;
+      }
+
+      .section-heading h2 {
+        font-size: 27px;
+      }
+
+      .about-text h2 {
+        font-size: 26px;
+      }
+
+      .rates-grid {
+        gap: 10px;
+      }
+
+      .rate-card {
+        padding: 19px 10px;
+      }
+
+      .rate-card .percentage {
+        font-size: 30px;
+      }
+
+      .requirements-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- HERO -->
+  <!-- HERO SECTION -->
+  <header class="hero" id="home">
 
-<section class="hero" id="home">
+    <div class="slides">
+      <div class="slide active"
+        style="background-image:url('images/kwacha-1.jpg')"></div>
 
-    <div class="hero-slides">
+      <div class="slide"
+        style="background-image:url('images/kwacha-2.jpg')"></div>
 
-        <div class="hero-slide active"
-             style="background-image:url('assets/images/kwacha-1.jpg')"></div>
-
-        <div class="hero-slide"
-             style="background-image:url('assets/images/kwacha-2.jpg')"></div>
-
-        <div class="hero-slide"
-             style="background-image:url('assets/images/kwacha-3.jpg')"></div>
-
+      <div class="slide"
+        style="background-image:url('images/kwacha-3.jpg')"></div>
     </div>
 
     <div class="hero-overlay"></div>
 
-    <div class="hero-content container">
-
-        <nav class="hero-nav">
-
-            <a href="#home" class="logo">
-                <img src="assets/images/logo.png" alt="Quick Cash">
-            </a>
-
-            <button class="menu-btn" id="menuBtn"
-                    aria-label="Open menu" aria-expanded="false">
-                <i class="fas fa-bars"></i>
-            </button>
-
-        </nav>
-
-        <div class="menu-panel" id="menuPanel">
-
-            <a href="#home">Home</a>
-            <a href="#about">About Us</a>
-            <a href="#rates">Interest Rates</a>
-            <a href="#requirements">Requirements</a>
-            <a href="apply.html">Apply for a Loan</a>
-
-        </div>
-
-        <div class="hero-body">
-
-            <h1>
-                Financial Support,<br>
-                <span>Made Simple.</span>
-            </h1>
-
-            <p>
-                Get access to convenient short-term financial assistance
-                through a straightforward application process.
-            </p>
-
-            <div class="hero-actions">
-
-                <a href="apply.html" class="btn btn-primary">
-                    Apply Now
-                    <i class="fas fa-arrow-right"></i>
-                </a>
-
-                <a href="#about" class="btn btn-outline">
-                    Learn More
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="slide-indicators">
-
-        <button class="slide-dot active" aria-label="Slide 1"></button>
-        <button class="slide-dot" aria-label="Slide 2"></button>
-        <button class="slide-dot" aria-label="Slide 3"></button>
-
-    </div>
-
-</section>
-
-
-<!-- ABOUT US -->
-
-<section class="section" id="about">
-
-    <div class="container about-content">
-
-        <div class="about-text">
-
-            <div class="eyebrow">WHO WE ARE</div>
-
-            <h2>
-                About <span>Quick Cash</span>
-            </h2>
-
-            <p>
-                Quick Cash is a small money-lending business committed
-                to providing accessible and convenient short-term
-                financial solutions to individuals who need financial
-                assistance.
-            </p>
-
-            <p>
-                We aim to make borrowing straightforward through
-                transparent lending terms, simple application
-                procedures and responsible lending practices.
-            </p>
-
-            <div class="about-points">
-
-                <div class="about-point">
-                    <i class="fas fa-check-circle"></i>
-                    Simple Application
-                </div>
-
-                <div class="about-point">
-                    <i class="fas fa-check-circle"></i>
-                    Clear Loan Terms
-                </div>
-
-                <div class="about-point">
-                    <i class="fas fa-check-circle"></i>
-                    Convenient Process
-                </div>
-
-                <div class="about-point">
-                    <i class="fas fa-check-circle"></i>
-                    Responsible Lending
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="about-visual">
-
-            <i class="fas fa-hand-holding-dollar"></i>
-
-            <h3>Financial Solutions</h3>
-
-            <p>
-                Making short-term financial assistance
-                more accessible and straightforward.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- INTEREST RATES -->
-
-<section class="section rates" id="rates">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <div class="eyebrow">TRANSPARENT LENDING</div>
-
-            <h2>Our Interest Rates</h2>
-
-            <p>
-                Choose a repayment period that suits your needs.
-                Our interest rates are clearly presented below.
-            </p>
-
-        </div>
-
-        <div class="rates-card">
-
-            <div class="rates-header">
-
-                <div>
-                    <h3>Loan Interest Schedule</h3>
-                    <p>Available repayment periods</p>
-                </div>
-
-                <i class="fas fa-chart-line"></i>
-
-            </div>
-
-            <div class="rate-row">
-
-                <div class="rate-period">
-                    <div class="rate-number">01</div>
-                    <div>
-                        <strong>One Week</strong>
-                        <small>7 Days</small>
-                    </div>
-                </div>
-
-                <div class="rate-value">15%</div>
-
-            </div>
-
-            <div class="rate-row">
-
-                <div class="rate-period">
-                    <div class="rate-number">02</div>
-                    <div>
-                        <strong>Two Weeks</strong>
-                        <small>14 Days</small>
-                    </div>
-                </div>
-
-                <div class="rate-value">25%</div>
-
-            </div>
-
-            <div class="rate-row">
-
-                <div class="rate-period">
-                    <div class="rate-number">03</div>
-                    <div>
-                        <strong>Three Weeks</strong>
-                        <small>21 Days</small>
-                    </div>
-                </div>
-
-                <div class="rate-value">35%</div>
-
-            </div>
-
-            <div class="rate-row">
-
-                <div class="rate-period">
-                    <div class="rate-number">04</div>
-                    <div>
-                        <strong>Four Weeks</strong>
-                        <small>28 Days</small>
-                    </div>
-                </div>
-
-                <div class="rate-value">47%</div>
-
-            </div>
-
-        </div>
-
-        <p class="rate-note">
-            Interest calculation method, applicable fees, total repayment
-            amount and repayment dates will be disclosed in the loan
-            agreement before a borrower accepts a loan.
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- REQUIREMENTS -->
-
-<section class="section" id="requirements">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <div class="eyebrow">GETTING STARTED</div>
-
-            <h2>Loan Requirements</h2>
-
-            <p>
-                Prepare the following requirements before
-                submitting your loan application.
-            </p>
-
-        </div>
-
-        <div class="requirements-grid">
-
-            <div class="requirement-card">
-
-                <div class="requirement-icon">
-                    <i class="fas fa-id-card"></i>
-                </div>
-
-                <h3>National ID</h3>
-
-                <p>
-                    A valid National Registration ID is required
-                    for identity verification.
-                </p>
-
-            </div>
-
-            <div class="requirement-card">
-
-                <div class="requirement-icon">
-                    <i class="fas fa-shield-halved"></i>
-                </div>
-
-                <h3>Collateral</h3>
-
-                <p>
-                    Acceptable collateral or security is required
-                    as part of the loan application process.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- APPLY CALL TO ACTION -->
-
-<section class="apply-cta">
-
-    <div class="container apply-cta-content">
-
-        <div>
-            <h2>Ready to Apply?</h2>
-
-            <p>
-                Start your loan application today through
-                our simple application process.
-            </p>
-        </div>
-
-        <a href="apply.html" class="btn">
-            Apply for a Loan
-            <i class="fas fa-arrow-right"></i>
+    <div class="hero-inner">
+
+      <div class="topbar">
+        <a href="index.html" class="logo">
+          <img src="assets/images/logo.png" alt="Quick Cash Logo"
+            onerror="this.style.display='none'">
+          <div class="logo-text">QUICK <span>CASH</span></div>
         </a>
 
-    </div>
+        <button class="menu-toggle" id="menuToggle"
+          aria-label="Open menu">☰</button>
+      </div>
 
-</section>
+      <div class="hero-content">
+        <span class="hero-label">Quick Cash Lending</span>
 
+        <h1>Financial Support When You Need It.</h1>
 
-<!-- FOOTER -->
+        <p>
+          Access convenient short-term loans with clear repayment
+          terms. Apply today and let us review your application.
+        </p>
 
-<footer class="footer">
+        <div class="hero-buttons">
+          <a href="apply.html" class="btn btn-primary">
+            Apply Now →
+          </a>
 
-    <div class="container">
-
-        <div class="footer-content">
-
-            <div class="footer-about">
-
-                <a href="#home" class="footer-logo">
-                    <img src="assets/images/logo.png" alt="Quick Cash">
-                </a>
-
-                <p>
-                    Providing convenient short-term financial solutions
-                    through simple applications and transparent
-                    lending arrangements.
-                </p>
-
-            </div>
-
-            <div>
-
-                <h4>Quick Links</h4>
-
-                <div class="footer-links">
-
-                    <a href="#home">Home</a>
-                    <a href="#about">About Us</a>
-                    <a href="#rates">Interest Rates</a>
-                    <a href="#requirements">Requirements</a>
-                    <a href="apply.html">Apply Now</a>
-
-                </div>
-
-            </div>
-
-            <div>
-
-                <h4>Contact Information</h4>
-
-                <div class="footer-links">
-
-                    <span>
-                        <i class="fas fa-location-dot"></i>
-                        Malawi
-                    </span>
-
-                    <span>
-                        <i class="fas fa-phone"></i>
-                        Contact details coming soon
-                    </span>
-
-                    <span>
-                        <i class="fas fa-envelope"></i>
-                        Email coming soon
-                    </span>
-
-                </div>
-
-            </div>
-
+          <a href="terms.html" class="btn btn-outline">
+            Learn More
+          </a>
         </div>
-
-        <div class="footer-bottom">
-
-            <span>
-                &copy; <span id="year"></span> Quick Cash.
-                All rights reserved.
-            </span>
-
-            <span>Fast. Simple. Reliable.</span>
-
-        </div>
+      </div>
 
     </div>
 
-</footer>
+    <div class="slider-dots" id="sliderDots">
+      <button class="slider-dot active" aria-label="Slide 1"></button>
+      <button class="slider-dot" aria-label="Slide 2"></button>
+      <button class="slider-dot" aria-label="Slide 3"></button>
+    </div>
 
+  </header>
 
-<button class="back-top" id="backTop" aria-label="Back to top">
-    <i class="fas fa-arrow-up"></i>
-</button>
+  <!-- SIDE MENU -->
+  <div class="menu-overlay" id="menuOverlay"></div>
 
+  <aside class="side-menu" id="sideMenu">
+    <div class="side-menu-top">
+      <strong>QUICK CASH</strong>
+      <button class="close-menu" id="closeMenu"
+        aria-label="Close menu">×</button>
+    </div>
 
-<script>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#rates">Interest Rates</a>
+      <a href="#requirements">Requirements</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="terms.html">Terms & Conditions</a>
+      <a href="apply.html" class="menu-apply">Apply for a Loan →</a>
+    </nav>
+  </aside>
 
-// ======================================
-// HERO SLIDER
-// ======================================
+  <!-- ABOUT SECTION -->
+  <section class="section about" id="about">
+    <div class="section-inner">
 
-const slides = document.querySelectorAll(".hero-slide");
-const dots = document.querySelectorAll(".slide-dot");
+      <div class="about-grid">
 
-let currentSlide = 0;
-let sliderTimer;
+        <div class="about-text">
+          <span style="color:var(--primary);font-size:11px;
+            font-weight:800;letter-spacing:1.5px;">
+            ABOUT QUICK CASH
+          </span>
 
-function showSlide(index) {
+          <h2>Simple and Convenient <span>Financial Solutions.</span></h2>
 
-    slides.forEach(slide => slide.classList.remove("active"));
-    dots.forEach(dot => dot.classList.remove("active"));
+          <p>
+            Quick Cash is a lending service focused on providing
+            convenient short-term financial assistance to individuals
+            who need access to funds.
+          </p>
 
-    currentSlide = index;
+          <p>
+            We believe that borrowing should be straightforward.
+            Our application process is designed to help customers
+            submit their information, understand the applicable
+            interest rates and receive feedback on their applications.
+          </p>
 
-    slides[currentSlide].classList.add("active");
-    dots[currentSlide].classList.add("active");
+          <p>
+            We encourage responsible borrowing and expect every
+            customer to understand and honour the repayment terms
+            agreed upon before receiving a loan.
+          </p>
 
-}
+          <a href="terms.html" class="btn"
+            style="background:var(--primary);color:white;margin-top:8px;">
+            Read Our Terms →
+          </a>
+        </div>
 
-function startSlider() {
+        <div class="about-highlight">
+          <div class="highlight-icon">✓</div>
+          <h3>Clear Lending Terms</h3>
+          <p>
+            We communicate the loan amount, applicable interest rate
+            and repayment period so that applicants can make informed
+            borrowing decisions.
+          </p>
+          <br>
+          <div class="highlight-icon">↗</div>
+          <h3>Simple Application</h3>
+          <p>
+            Submit your loan application online and provide the
+            necessary identification and collateral information
+            for assessment.
+          </p>
+        </div>
 
-    clearInterval(sliderTimer);
+      </div>
+    </div>
+  </section>
 
-    sliderTimer = setInterval(() => {
+  <!-- INTEREST RATES -->
+  <section class="section rates-section" id="rates">
+    <div class="section-inner">
 
-        let next = (currentSlide + 1) % slides.length;
-        showSlide(next);
+      <div class="section-heading">
+        <span>OUR LOAN RATES</span>
+        <h2>Interest Rates</h2>
+        <p>
+          Our short-term loan interest rates are based on the
+          selected repayment period.
+        </p>
+      </div>
 
-    }, 5000);
+      <div class="rates-grid">
 
-}
+        <div class="rate-card">
+          <div class="period">1 Week</div>
+          <div class="percentage">15%</div>
+          <small>Flat interest</small>
+        </div>
 
-dots.forEach((dot, index) => {
+        <div class="rate-card">
+          <div class="period">2 Weeks</div>
+          <div class="percentage">25%</div>
+          <small>Flat interest</small>
+        </div>
 
-    dot.addEventListener("click", () => {
+        <div class="rate-card">
+          <div class="period">3 Weeks</div>
+          <div class="percentage">35%</div>
+          <small>Flat interest</small>
+        </div>
 
-        showSlide(index);
-        startSlider();
+        <div class="rate-card">
+          <div class="period">4 Weeks</div>
+          <div class="percentage">47%</div>
+          <small>Flat interest</small>
+        </div>
 
-    });
+      </div>
 
-});
+      <p class="rate-note">
+        Interest is calculated on the original approved loan amount.
+        The final repayment amount and due date will be communicated
+        before you accept a loan.
+      </p>
 
-startSlider();
+    </div>
+  </section>
 
+  <!-- REQUIREMENTS -->
+  <section class="section requirements" id="requirements">
+    <div class="section-inner">
 
-// ======================================
-// HAMBURGER MENU
-// ======================================
+      <div class="section-heading">
+        <span>BEFORE YOU APPLY</span>
+        <h2>Loan Requirements</h2>
+        <p>
+          Prepare the following information and documents
+          before submitting your application.
+        </p>
+      </div>
 
-const menuBtn = document.getElementById("menuBtn");
-const menuPanel = document.getElementById("menuPanel");
+      <div class="requirements-grid">
 
-function closeMenu() {
+        <div class="requirement-card">
+          <div class="requirement-icon">▣</div>
+          <div>
+            <h3>National ID</h3>
+            <p>
+              A valid National Identity Card is required
+              to verify your identity.
+            </p>
+          </div>
+        </div>
 
-    menuPanel.classList.remove("show");
+        <div class="requirement-card">
+          <div class="requirement-icon">◆</div>
+          <div>
+            <h3>Collateral</h3>
+            <p>
+              Acceptable collateral is mandatory for every
+              loan application and is subject to assessment.
+            </p>
+          </div>
+        </div>
 
-    menuBtn.setAttribute("aria-expanded", "false");
+      </div>
 
-    menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+    </div>
+  </section>
 
-}
+  <!-- HOW IT WORKS -->
+  <section class="section process" id="how-it-works">
+    <div class="section-inner">
 
-menuBtn.addEventListener("click", () => {
+      <div class="section-heading">
+        <span>GETTING STARTED</span>
+        <h2>How It Works</h2>
+        <p>
+          Follow these simple steps to submit your loan application.
+        </p>
+      </div>
 
-    const isOpen = menuPanel.classList.toggle("show");
+      <div class="steps-grid">
 
-    menuBtn.setAttribute("aria-expanded", String(isOpen));
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Submit Application</h3>
+          <p>
+            Complete the online application form with
+            your personal and loan details.
+          </p>
+        </div>
 
-    menuBtn.innerHTML = isOpen
-        ? '<i class="fas fa-xmark"></i>'
-        : '<i class="fas fa-bars"></i>';
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Application Review</h3>
+          <p>
+            Your identification, information and collateral
+            will be reviewed.
+          </p>
+        </div>
 
-});
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Approval and Repayment</h3>
+          <p>
+            If approved, review and accept the final loan
+            agreement before funds are disbursed.
+          </p>
+        </div>
 
-document.querySelectorAll(".menu-panel a").forEach(link => {
+      </div>
+    </div>
+  </section>
 
-    link.addEventListener("click", closeMenu);
+  <!-- CALL TO ACTION -->
+  <section class="cta-section">
+    <div class="section-inner">
+      <h2>Need Financial Assistance?</h2>
+      <p>
+        Start your application today. Make sure you understand
+        the loan terms before proceeding.
+      </p>
+      <a href="apply.html" class="btn btn-primary">
+        Apply for a Loan →
+      </a>
+    </div>
+  </section>
 
-});
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
 
-document.addEventListener("click", event => {
+      <div class="footer-grid">
 
-    if (
-        !menuBtn.contains(event.target) &&
-        !menuPanel.contains(event.target)
-    ) {
-        closeMenu();
+        <div class="footer-column">
+          <div class="footer-brand">QUICK <span>CASH</span></div>
+          <p>
+            Providing convenient short-term lending services
+            with clear loan terms and responsible borrowing
+            at the centre of our approach.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <a href="index.html">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#rates">Interest Rates</a>
+          <a href="#requirements">Requirements</a>
+          <a href="apply.html">Apply for a Loan</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Customer Information</h3>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="terms.html">Loan Requirements</a>
+          <a href="terms.html">Repayment Information</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Quick Cash. All rights reserved.</span>
+        <span>Simple. Convenient. Responsible Lending.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop"
+    aria-label="Back to top">↑</button>
+
+  <script>
+    // HERO SLIDER
+    const slides = document.querySelectorAll(".slide");
+    const dots = document.querySelectorAll(".slider-dot");
+
+    let currentSlide = 0;
+    let sliderTimer;
+
+    function showSlide(index) {
+      slides.forEach(slide => slide.classList.remove("active"));
+      dots.forEach(dot => dot.classList.remove("active"));
+
+      currentSlide = index;
+      slides[currentSlide].classList.add("active");
+      dots[currentSlide].classList.add("active");
     }
 
-});
+    function nextSlide() {
+      showSlide((currentSlide + 1) % slides.length);
+    }
 
+    function startSlider() {
+      clearInterval(sliderTimer);
+      sliderTimer = setInterval(nextSlide, 5000);
+    }
 
-// ======================================
-// FOOTER YEAR
-// ======================================
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-
-// ======================================
-// BACK TO TOP
-// ======================================
-
-const backTop = document.getElementById("backTop");
-
-window.addEventListener("scroll", () => {
-
-    backTop.classList.toggle("show", window.scrollY > 400);
-
-});
-
-backTop.addEventListener("click", () => {
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        showSlide(index);
+        startSlider();
+      });
     });
 
-});
+    startSlider();
 
-</script>
+    // SIDE MENU
+    const sideMenu = document.getElementById("sideMenu");
+    const menuOverlay = document.getElementById("menuOverlay");
+    const menuToggle = document.getElementById("menuToggle");
+    const closeMenu = document.getElementById("closeMenu");
+
+    function openMenu() {
+      sideMenu.classList.add("open");
+      menuOverlay.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function hideMenu() {
+      sideMenu.classList.remove("open");
+      menuOverlay.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    menuToggle.addEventListener("click", openMenu);
+    closeMenu.addEventListener("click", hideMenu);
+    menuOverlay.addEventListener("click", hideMenu);
+
+    document.querySelectorAll(".side-menu nav a").forEach(link => {
+      link.addEventListener("click", hideMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") hideMenu();
+    });
+
+    // BACK TO TOP
+    const backTop = document.getElementById("backTop");
+
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("show", window.scrollY > 350);
+    });
+
+    backTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // FOOTER YEAR
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 
 </body>
 </html>
