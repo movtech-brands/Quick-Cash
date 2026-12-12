@@ -1,0 +1,770 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b94f16">
+  <title>Terms & Conditions | Quick Cash</title>
+
+  <style>
+    :root {
+      --primary: #b94f16;
+      --primary-dark: #87370e;
+      --accent: #e87832;
+      --background: #fffaf6;
+      --surface: #ffffff;
+      --text: #292522;
+      --muted: #71675f;
+      --border: #eee1d7;
+      --soft: #fff0e5;
+      --shadow: 0 8px 30px rgba(80, 42, 19, .07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #87370e, #b94f16 60%, #e87832);
+      color: white;
+      padding: 22px 6% 65px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -.7px;
+    }
+
+    .brand span {
+      color: #ffd5b6;
+    }
+
+    .menu-button {
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.35);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    .nav-menu {
+      display: none;
+      max-width: 1150px;
+      margin: 12px auto 0;
+      padding: 14px;
+      background: rgba(70, 25, 5, .25);
+      border-radius: 12px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-menu.open {
+      display: flex;
+    }
+
+    .nav-menu a {
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero-content {
+      max-width: 1150px;
+      margin: 55px auto 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.2);
+      padding: 6px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 53px);
+      line-height: 1.12;
+      margin: 18px 0 13px;
+      max-width: 720px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #ffeadb;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: -30px auto 60px;
+      padding: 0 18px;
+      position: relative;
+    }
+
+    .intro {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .intro strong {
+      color: var(--primary);
+    }
+
+    .intro .chichewa {
+      margin-top: 9px;
+    }
+
+    .updated {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .terms-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: 12px;
+    }
+
+    .number {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--soft);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 19px;
+      line-height: 1.4;
+      color: #39271d;
+    }
+
+    .terms-card p {
+      color: #514942;
+      font-size: 14px;
+      margin: 9px 0;
+    }
+
+    .terms-card ul {
+      padding-left: 22px;
+      margin: 10px 0;
+    }
+
+    .terms-card li {
+      color: #514942;
+      font-size: 14px;
+      margin: 7px 0;
+    }
+
+    .chichewa {
+      background: #fff5ed;
+      border-left: 3px solid var(--accent);
+      padding: 11px 14px;
+      border-radius: 0 9px 9px 0;
+      color: #77401f !important;
+      font-size: 13px !important;
+    }
+
+    .important {
+      border: 1px solid #f0c5a7;
+      background: #fff5ed;
+    }
+
+    .important h2 {
+      color: var(--primary-dark);
+    }
+
+    .rates {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 14px;
+    }
+
+    .rates th, .rates td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rates th {
+      background: #fff2e8;
+      color: var(--primary-dark);
+    }
+
+    .notice {
+      padding: 17px;
+      border-radius: 12px;
+      background: #f7f3ef;
+      color: #514942;
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .btn.secondary {
+      background: white;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    footer {
+      background: #2b211b;
+      color: #e9ddd5;
+      padding: 35px 6%;
+      text-align: center;
+    }
+
+    footer strong {
+      font-size: 20px;
+      color: white;
+    }
+
+    footer p {
+      font-size: 13px;
+      color: #c9b8ad;
+      margin: 8px 0;
+    }
+
+    footer a {
+      color: #ffb17f;
+      font-size: 13px;
+      margin: 0 8px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 18px 5% 58px;
+      }
+
+      .hero-content {
+        margin-top: 42px;
+      }
+
+      .terms-card, .intro {
+        padding: 19px;
+      }
+
+      h2 {
+        font-size: 17px;
+      }
+
+      .rates th, .rates td {
+        padding: 9px 7px;
+        font-size: 12px;
+      }
+
+      .actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="topbar">
+      <a href="index.html" class="brand">QUICK <span>CASH</span></a>
+      <button class="menu-button" id="menuButton"
+        aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    </div>
+
+    <nav class="nav-menu" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About Us</a>
+      <a href="index.html#rates">Interest Rates</a>
+      <a href="terms.html">Terms & Conditions</a>
+      <a href="apply.html">Apply for a Loan</a>
+    </nav>
+
+    <div class="hero-content">
+      <span class="eyebrow">Customer Information</span>
+      <h1>Terms & Conditions</h1>
+      <p>
+        Please read these terms carefully before applying for a loan
+        from Quick Cash. They explain your responsibilities and our
+        responsibilities as a lending business.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="intro">
+      <p>
+        These Terms and Conditions govern loan applications and lending
+        services offered by <strong>Quick Cash</strong>. By submitting
+        a loan application, you confirm that you have read, understood
+        and agreed to the applicable terms.
+      </p>
+      <p class="chichewa">
+        <strong>M'Chichewa:</strong> Werengani ndi kumvetsa malamulo
+        awa musanapemphe ngongole. Mukapempha ngongole, mukuvomereza
+        kutsatira malamulo omwe akugwira ntchito pa ngongole yanu.
+      </p>
+      <p class="updated">Last updated: December 2026</p>
+    </div>
+
+    <section class="terms-card important">
+      <div class="section-heading">
+        <span class="number">01</span>
+        <h2>Collateral Is Mandatory</h2>
+      </div>
+
+      <p>
+        Collateral is a mandatory requirement for every loan application.
+        Applicants must provide acceptable collateral and accurate
+        information about the item being offered.
+      </p>
+      <ul>
+        <li>The applicant must be the lawful owner of the collateral or have proper authority to offer it.</li>
+        <li>Quick Cash may request proof of ownership, photographs and an assessment of the collateral's value.</li>
+        <li>Providing collateral does not automatically guarantee loan approval.</li>
+        <li>The collateral and the conditions for holding, releasing or recovering it must be clearly agreed in writing before disbursement.</li>
+        <li>Any enforcement against collateral will be carried out only through lawful procedures and applicable agreements.</li>
+      </ul>
+      <p class="chichewa">
+        <strong>M'Chichewa:</strong> Chikole ndi chofunika pa ngongole
+        iliyonse. Muyenera kupereka chikole chomwe muli nacho mwalamulo.
+        Kupereka chikole sikutanthauza kuti ngongole yavomerezedwa.
+      </p>
+    </section>
+
+    <section class="terms-card">
+      <div class="section-heading">
+        <span class="number">02</span>
+        <h2>Eligibility and Applicant Information</h2>
+      </div>
+
+      <p>To apply for a loan, you must:</p>
+      <ul>
+        <li>Be at least 18 years old.</li>
+        <li>Provide a valid National ID.</li>
+        <li>Provide accurate contact and residential information.</li>
+        <li>Provide truthful information about your employment, income and financial circumstances when requested.</li>
+        <li>Provide acceptable collateral.</li>
+      </ul>
+      <p>
+        You are responsible for ensuring that all information and
+        documents submitted are genuine, accurate and up to date.
+        False information or suspected fraud may result in rejection
+        of your application or further lawful action.
+      </p>
+      <p class="chichewa">
+        <strong>M'Chichewa:</strong> Muyenera kukhala ndi zaka 18 kapena
+        kupitirira apo, kukhala ndi National ID, komanso kupereka
+        mfundo zolondola.
+      </p>
+    </section>
+
+    <section class="terms-card">
+      <div class="section-heading">
+        <span class="number">03</span>
+        <h2>Loan Amounts and Interest Rates</h2>
+      </div>
+
+      <p>
+        Quick Cash uses a flat interest calculation. Interest is
+        calculated on the original approved loan principal, not on
+        a reducing balance.
+      </p>
+
+      <table class="rates">
+        <thead>
+          <tr>
+            <th>Repayment Period</th>
+            <th>Interest Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1 Week</td><td>15%</td></tr>
+          <tr><td>2 Weeks</td><td>25%</td></tr>
+          <tr><td>3 Weeks</td><td>35%</td></tr>
+          <tr><td>4 Weeks</td><td>47%</td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        The final approved amount, interest, total repayment amount,
+        repayment date and any other applicable charges must be
+        communicated to you before you accept the loan.
+      </p>
+      <p>
+        Do not accept a loan unless you understand the full amount
+        you will be required to repay.
+      </p>
+      <p class="chichewa">
+        <strong>M'Chichewa:</strong> Musanavomereze ngongole, muyenera
+        kudziwa ndalama zimene mwabwereka, chiwongola dzanja ndi ndalama
+        zonse zimene mudzabweze.
+      </p>
+    </section>
+
+    <section class="terms-card important">
+      <div class="section-heading">
+        <span class="number">04</span>
+        <h2>Repayment Obligations</h2>
+      </div>
+
+      <p>
+        You must repay the loan according to the repayment date and
+        amount agreed in your loan agreement.
+      </p>
+      <ul>
+        <li>Repayment must be made using the payment method officially communicated by Quick Cash.</li>
+        <li>You should keep proof of every payment.</li>
+        <li>Contact Quick Cash immediately if you anticipate difficulty making a payment.</li>
+        <li>Making a partial payment does not automatically change the agreed repayment date or cancel the outstanding balance.</li>
+        <li>Any revised repayment arrangement must be confirmed in writing by Quick Cash.</li>
+      </ul>
+      <p class="chichewa">
+        <strong>M'Chichewa:</strong> Muyenera kubweza ngongole pa tsiku
+        ndi ndalama zimene munagwirizana. Ngati mukukumana ndi vuto
+        lobweza, tiuzeni mwamsanga.
+      </p>
+    </section>
+
+    <section class="terms-card">
+      <div class="section-heading">
+        <span class="number">05</span>
+        <h2>Late Payments and Default</h2>
+      </div>
+
+      <p>
+        Failure to repay the loan by the agreed date may place your
+        account in default.
+      </p>
+      <ul>
+        <li>Quick Cash may contact you to remind you of the outstanding repayment.</li>
+        <li>You may be asked to explain the reason for the delay and provide a proposed repayment date.</li>
+        <li>Any late fees, additional interest or recovery costs must be disclosed in advance, agreed where required, and permitted by applicable law.</li>
+        <li>Continued failure to repay may lead to lawful debt recovery procedures.</li>
+        <li>Default may affect your ability to qualify for future loans from Quick Cash.</li>
+      </ul>
+      <p>
+        Quick Cash will not impose undisclosed charges or use
+        unlawful, threatening or abusive debt collection practices.
+      </p>
+      <p class="chichewa">
+        <strong>M'Chichewa:</strong> Mukalephera kubweza pa nthawi
+        yomwe munagwirizana, Quick Cash ingakulumikizeni kuti
+        mukambirane za kubweza ngongoleyo.
+      </p>
+    </section>
+
+    <section class="terms-card important">
+      <div class="section-heading">
+        <span class="number">06</span>
+        <h2>Failure to Be Contacted and Lawful Tracing</h2>
+      </div>
+
+      <p>
+        If you fail to repay your loan, provide false contact details,
+        deliberately avoid communication or cannot be reached using
+        the contact information you supplied, Quick Cash may take
+        reasonable and lawful steps to contact you and recover the debt.
+      </p>
+      <ul>
+        <li>We may call or message the phone numbers and email addresses you provided.</li>
+        <li>We may use lawful tracing or debt recovery services where permitted.</li>
+        <li>We may contact a guarantor or other person only where there is a lawful basis and the relevant person has been properly informed.</li>
+        <li>We may use information you provided to help verify your identity and locate appropriate contact channels, subject to applicable privacy laws.</li>
+        <li>We will not unlawfully access your phone, secretly monitor your movements, threaten you or harass you.</li>
+      </ul>
+      <p>
+        Deliberately avoiding repayment does not cancel your
+        contractual obligations. You remain responsible for the
+        outstanding amount, subject to applicable law.
+      </p>
+      <p class="chichewa">
+        <strong>M'Chichewa:</strong> Mukalephera kubweza ngongole
+        kapena kuthawa kulumikizana nafe, tingagwiritse ntchito
+        njira zovomerezeka ndi malamulo kuti tikufikireni komanso
+        kutsatira njira zovomerezeka zobwezera ngongole.
+      </p>
+    </section>
+
+    <section class="terms-card">
+      <div class="section-heading">
+        <span class="number">07</span>
+        <h2>Loan Approval and Disbursement</h2>
+      </div>
+
+      <p>
+        Submitting an application does not mean that your loan has
+        been approved.
+      </p>
+      <ul>
+        <li>Every application is subject to verification and assessment.</li>
+        <li>Quick Cash may approve, decline or offer a different loan amount.</li>
+        <li>You must review and accept the final loan agreement before funds are released.</li>
+        <li>No loan should be treated as disbursed until the funds have actually been transferred or paid to you.</li>
+      </ul>
+    </section>
+
+    <section class="terms-card">
+      <div class="section-heading">
+        <span class="number">08</span>
+        <h2>Privacy and Personal Information</h2>
+      </div>
+
+      <p>
+        Quick Cash collects personal information to process applications,
+        verify applicants, manage accounts, communicate with customers
+        and administer loans.
+      </p>
+      <p>
+        Information may include your name, National ID details,
+        telephone number, address, email address, collateral details
+        and loan repayment information.
+      </p>
+      <ul>
+        <li>We will use your information for legitimate lending and account administration purposes.</li>
+        <li>We will take reasonable steps to protect your information.</li>
+        <li>We will not sell your personal information.</li>
+        <li>Information may be shared with authorised service providers or relevant authorities where legally permitted or required.</li>
+        <li>You may contact Quick Cash to ask about your personal information and applicable privacy rights.</li>
+      </ul>
+      <p class="chichewa">
+        <strong>M'Chichewa:</strong> Tidzagwiritsa ntchito mfundo
+        zanu pa ntchito za ngongole komanso kuteteza akaunti yanu.
+        Tidzayesetsa kusunga chinsinsi cha mfundo zanu.
+      </p>
+    </section>
+
+    <section class="terms-card">
+      <div class="section-heading">
+        <span class="number">09</span>
+        <h2>Fraud and Misrepresentation</h2>
+      </div>
+
+      <p>
+        You must not submit forged documents, use another person's
+        identity, provide false collateral ownership information
+        or deliberately misrepresent your financial circumstances.
+      </p>
+      <p>
+        Quick Cash may suspend or reject an application where
+        fraudulent activity is suspected and may report suspected
+        unlawful conduct to the appropriate authorities where
+        legally justified.
+      </p>
+    </section>
+
+    <section class="terms-card">
+      <div class="section-heading">
+        <span class="number">10</span>
+        <h2>Communication and Customer Responsibilities</h2>
+      </div>
+
+      <p>
+        You must keep your telephone number, email address and
+        residential information up to date.
+      </p>
+      <p>
+        You should notify Quick Cash if your contact information
+        changes, if you make a payment, or if you identify an error
+        in your loan account.
+      </p>
+      <p>
+        Always use officially confirmed Quick Cash communication
+        and payment channels. Do not send money to an individual's
+        personal account unless that payment method has been
+        formally confirmed by Quick Cash.
+      </p>
+    </section>
+
+    <section class="terms-card">
+      <div class="section-heading">
+        <span class="number">11</span>
+        <h2>Complaints and Disputes</h2>
+      </div>
+
+      <p>
+        If you disagree with a loan balance, payment record,
+        collateral decision or any other service, contact Quick Cash
+        and explain the issue.
+      </p>
+      <p>
+        We will review complaints in good faith and aim to resolve
+        them fairly. If a dispute cannot be resolved directly,
+        the parties may use the appropriate lawful dispute
+        resolution process in Malawi.
+      </p>
+    </section>
+
+    <section class="terms-card">
+      <div class="section-heading">
+        <span class="number">12</span>
+        <h2>Changes to These Terms</h2>
+      </div>
+
+      <p>
+        Quick Cash may update these terms when necessary. Any
+        significant changes will be communicated appropriately.
+        Changes will not retrospectively alter an existing loan
+        agreement unless permitted by law and properly agreed.
+      </p>
+    </section>
+
+    <section class="terms-card important">
+      <div class="section-heading">
+        <span class="number">13</span>
+        <h2>Governing Law</h2>
+      </div>
+
+      <p>
+        These terms and any loan agreement are subject to the
+        applicable laws and regulations of the Republic of Malawi.
+        Where any part of these terms conflicts with applicable law,
+        the law will take precedence.
+      </p>
+      <p>
+        Nothing in these terms removes any legal rights or protections
+        that a borrower is entitled to under applicable law.
+      </p>
+    </section>
+
+    <section class="terms-card">
+      <div class="section-heading">
+        <span class="number">14</span>
+        <h2>Acceptance of Terms</h2>
+      </div>
+
+      <p>
+        By proceeding with a loan application, you confirm that
+        you have had the opportunity to read these Terms and
+        Conditions and understand that a separate loan agreement
+        will set out the final terms of any approved loan.
+      </p>
+      <p class="chichewa">
+        <strong>M'Chichewa:</strong> Mukapitiriza ndi pempho la
+        ngongole, mukutsimikizira kuti mwapeza mwayi wowerenga
+        ndi kumvetsa malamulo awa.
+      </p>
+    </section>
+
+    <div class="notice">
+      <strong>Important:</strong> These are general draft terms for
+      the Quick Cash website. They should be reviewed by a qualified
+      legal professional in Malawi before being used to issue real
+      loans. In particular, confirm applicable lending licences,
+      permitted interest and fees, collateral enforcement procedures,
+      and personal data protection requirements.
+    </div>
+
+    <div class="actions">
+      <a href="index.html" class="btn secondary">Back to Home</a>
+      <a href="apply.html" class="btn">Apply for a Loan →</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <strong>QUICK CASH</strong>
+    <p>Simple. Convenient. Responsible Lending.</p>
+    <p>Thank you for choosing Quick Cash.</p>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="apply.html">Apply</a>
+      <a href="terms.html">Terms & Conditions</a>
+    </div>
+    <p style="margin-top:18px;">© <span id="year"></span> Quick Cash. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navMenu = document.getElementById("navMenu");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("open");
+      menuButton.textContent = isOpen ? "✕" : "☰";
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.querySelectorAll(".nav-menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("open");
+        menuButton.textContent = "☰";
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
